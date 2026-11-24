@@ -94,12 +94,38 @@ administrator, and the token is filtered until something is elevated — see
 [base system](10-base.md).
 ````
 
+## line endings, because this repo has both
+
+`core.autocrlf=true` is set machine-wide and `.gitattributes` says `* text=auto`, so a fresh clone on
+this box puts **CRLF in the worktree and LF in the object store** — including for the scripts above.
+Checked out that way and re-run, they still behave:
+
+```bash
+file src/windows/proxy.sh
+bash -c 'source src/windows/proxy.sh >/dev/null; printf "%s" "$NO_PROXY" | od -c | tail -2'
+```
+
+```text
+src/windows/proxy.sh: Bourne-Again shell script, Unicode text, UTF-8 text executable, with CRLF line terminators
+0000020   0   .   1   ,   .   m   o   t   e   w   i   k   i   .   c   n
+0000040
+```
+
+MSYS bash drops the CR while reading a script, so nothing exported carries it and the `.bat`
+`run_in_msvc` writes is generated with explicit `\r\n` anyway. There is **no** `*.sh text eol=lf`
+attribute in this repo, which is why the worktree looks like this at all: the blobs are LF, so a
+station that leaves `autocrlf` alone checks the same commit out with LF files. Nothing in
+`src/windows/` depends on byte-exact stdin, and the commands above were re-run from a CRLF clone
+before being written down.
+
 ## what this station is not
 
 github is throttled from this network and deliberately not a sync target; the hub is
-`gitlab.motewiki.cn` over HTTPS with Git Credential Manager, and there is **no** WSL, no Docker, no
-`jq`, no `rsync` and no Python 3.14. the platform pages for the other machines carry the workflows
-that need those — [ubuntu](../00-ubuntu/index.md) for the authoring and agent chain,
+`gitlab.motewiki.cn` over HTTPS with Git Credential Manager, and there is **no** WSL behind
+`wsl.exe`, no containers, no `make`, no `rsync`, and no `python3` beyond the Store stub — which is
+precisely what the repo's own `bin/` scripts assume; `jq` is missing too. the platform pages for the
+other machines carry the workflows that need
+them — [ubuntu](../00-ubuntu/index.md) for the authoring and agent chain,
 [shared](../20-common/index.md) for the cross-platform parts of repo access.
 
 ```{toctree}

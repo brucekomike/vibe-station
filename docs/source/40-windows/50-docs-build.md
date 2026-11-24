@@ -161,10 +161,16 @@ Force a from-scratch rebuild, and turn warnings into failures — the two option
 sphinx-build -M html docs/source docs/build -aE -W --keep-going
 ```
 
-The verified state of this section at the time of writing: **`build succeeded`** with the whole
-`40-windows` tree wired into the `toctree` and zero warnings from
-`sphinx-build -M html docs/source docs/build -aE -W --keep-going`, and the same command without `-W`
-used to check the pages before that. Output is `docs/build/html/` (24 HTML files for the full site).
+The verified state of this section at the time of writing: a from-scratch run of
+
+```bash
+sphinx-build -M html docs/source docs/build -aE -W --keep-going
+```
+
+prints **`build succeeded`** and exits `0` with **no warning at all** — six pages under
+`40-windows/`, 23 HTML files for the whole site. Getting there took the `toctree` wiring, because the
+same command before it printed eleven `toc.not_included` orphans plus one `myst.xref_missing`, and
+nothing about those failures shows up in the rendered output.
 
 ````{note}
 Warnings are the only real signal here. `sphinx-inline-tabs`, `sphinx-design`, `sphinxext-opengraph`

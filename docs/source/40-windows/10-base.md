@@ -166,6 +166,15 @@ The Windows Subsystem for Linux is not installed. You can install by running 'ws
 
 Linux-side work belongs to the [ubuntu station](../00-ubuntu/index.md).
 
+````{warning}
+`wsl.exe` **does** exist — it ships in `C:\Windows\System32`, so `command -v wsl.exe` succeeds and a
+probe written as "is the launcher there" reports WSL as installed. Nothing is registered behind it:
+no distro, no kernel, no `docker`, no `podman`. `C:\Program Files\Docker` is left on disk but is an
+empty directory (`find` there returns the directory itself), and no `Docker*` process or
+Add/Remove-Programs entry exists, so it is a leftover from an earlier install rather than a tool this
+station has.
+````
+
 ````{note}
 `wsl.exe` writes UTF-16LE, which is why its output looks spaced out when captured from bash. Pipe
 it through `iconv -f UTF-16LE -t UTF-8` (and strip a trailing `\r`) before grepping:
