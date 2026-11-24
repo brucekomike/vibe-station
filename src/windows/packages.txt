@@ -1,0 +1,29 @@
+# Packages this station insists on, one winget id per line.
+# Included into docs/source/40-windows/30-winget.md with {literalinclude} — keep the page
+# and this list together, the same way the macports station keeps ports.txt.
+#
+# Every id below is present on win8910 and was resolved with `winget list --id <id>`.
+# Comments are stripped by the install loop, so annotating here is safe.
+
+# --- version control and repo access ---
+Git.Git                       # Git for Windows; also ships the bash + msys runtime
+GitHub.cli                    # installed, not authenticated on this machine
+GLab.GLab                     # logged in to gitlab.motewiki.cn, the sync path
+
+# --- build toolchain ---
+Kitware.CMake                 # portable package under %LOCALAPPDATA%\Microsoft\WinGet\Packages
+Ninja-build.Ninja             # same layout; both dirs are added to the user PATH
+Microsoft.VisualStudio.Community   # C++ workload = the default toolchain (major folder 18)
+
+# --- scripting and docs ---
+Python.Python.3.12            # sphinx + furo live in its global site-packages
+MSYS2.MSYS2                   # separate from Git for Windows' own msys runtime
+GNU.Nano                      # editor on PATH
+
+# --- network ---
+ClashVergeRev.ClashVergeRev   # mihomo listener the system proxy points at
+
+# Deliberately NOT in this list:
+#   OpenJS.NodeJS.24   node is installed by chocolatey (nodejs.install); winget sees
+#                      the ARP entry and offers to "upgrade" it into a second runtime.
+#   Microsoft.AppInstaller   winget itself, serviced with Windows.
