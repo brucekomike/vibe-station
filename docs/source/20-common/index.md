@@ -10,9 +10,11 @@ does after that is identical everywhere, so it lives here once.
 | topic | covers | page |
 | --- | --- | --- |
 | repo access | `gh` / `glab` setup, hosts, credential helpers, aliases | [repo access](10-repo-access.md) |
+| app delivery | practical development, CI/CD, releases, operations and real-user validation | [app delivery](20-app-delivery.md) |
 
 ```{toctree}
 :hidden:
 :maxdepth: 2
 10-repo-access
+20-app-delivery
 ```

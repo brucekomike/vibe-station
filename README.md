@@ -3,15 +3,18 @@
 the tool chains this station runs on — what is installed, where it lives, how it got there
 and how to prove it still works.
 
-one section per platform — **ubuntu** and the intel **macos 14 and 15 / macports** legacy
-station — plus a **common** section for tool knowledge that holds on every machine.
+one section per platform — **ubuntu**, **apple silicon macos / homebrew**, and the intel
+**macos 14 and 15 / macports** legacy station — plus a **common** section for tool knowledge that
+holds on every machine.
 <!-- end elevator-pitch -->
 
 ## layout
 
 - `docs/source/00-ubuntu/` — the ubuntu tool chain, one page per layer
+- `docs/source/50-macos/` — Apple Silicon macOS and Homebrew
 - `docs/source/20-common/` — cross-platform tool notes (repo access: gh, glab)
 - `docs/source/51-macos-legacy/` — the macports tool chain, one page per layer
+- `src/macos/Brewfile` — the reproducible baseline of Homebrew developer formulae
 - `src/macos-legacy/` — the setup scripts the macos pages include with `{literalinclude}`;
   edit scripts here, never inside the markdown
 - `docs/source/conf.py` — sphinx configuration, edit inside the `## change required` blocks

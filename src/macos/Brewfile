@@ -1,0 +1,10 @@
+# Small developer CLI baseline for Apple Silicon macOS.
+# This is intentionally not a dump of every formula or app on the workstation.
+brew "bash"
+brew "cmake"
+brew "gh"
+brew "glab"
+brew "jq"
+brew "node"
+brew "python@3.12"
+brew "ripgrep"

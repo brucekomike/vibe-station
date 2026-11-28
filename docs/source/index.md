@@ -13,6 +13,7 @@ hide-toc: true
 :maxdepth: 2
 00-ubuntu/index
 40-windows/index
+50-macos/index
 51-macos-legacy/index
 ```
 
