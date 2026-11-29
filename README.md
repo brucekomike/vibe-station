@@ -10,10 +10,14 @@ station — plus a **common** section for tool knowledge that holds on every mac
 ## layout
 
 - `docs/source/00-ubuntu/` — the ubuntu tool chain, one page per layer
+- `docs/source/40-windows/` — the windows tool chain, one page per layer
 - `docs/source/20-common/` — cross-platform tool notes (repo access: gh, glab)
 - `docs/source/51-macos-legacy/` — the macports tool chain, one page per layer
+- `docs/source/99-coding/` — not a platform: the repository lifecycle around them all (creating a
+  repo, proving a push landed, syncing a fork)
 - `src/macos-legacy/` — the setup scripts the macos pages include with `{literalinclude}`;
   edit scripts here, never inside the markdown
+- `src/windows/` — the windows helper scripts and the tool-chain verification pass
 - `docs/source/conf.py` — sphinx configuration, edit inside the `## change required` blocks
 - `bin/` — build, live-reload and packaging helpers inherited from the template
 - `.github/workflows/build.yml` — builds and publishes to github pages on push to `main`
