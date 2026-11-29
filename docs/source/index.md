@@ -22,3 +22,10 @@ hide-toc: true
 :maxdepth: 2
 20-common/index
 ```
+
+```{toctree}
+:caption: coding
+:hidden:
+:maxdepth: 2
+99-coding/index
+```
