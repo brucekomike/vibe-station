@@ -4,7 +4,7 @@ the native toolchain for **M-series Macs**: arm64 macOS, Apple's command line to
 under `/opt/homebrew`. Keep this separate from [the Intel/MacPorts legacy station](../51-macos-legacy/index.md):
 the prefixes and package managers are deliberately not mixed.
 
-versions below were read from the Apple Silicon workstation on **2026-11-28**. Homebrew formulae
+versions below were read from the Apple Silicon workstation on **2026-11-30**. Homebrew formulae
 move continuously; `src/macos/Brewfile` records the baseline package names, while commands on each
 page re-read the installed versions.
 
@@ -38,4 +38,5 @@ bash --version | head -1; node --version; python3.12 --version; python3 --versio
 20-homebrew
 30-dev-tools
 40-git-clis
+installed-inventory
 ```
