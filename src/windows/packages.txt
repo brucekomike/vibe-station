@@ -7,8 +7,12 @@
 
 # --- version control and repo access ---
 Git.Git                       # Git for Windows; also ships the bash + msys runtime
-GitHub.cli                    # installed, not authenticated on this machine
+GitHub.cli                    # authenticated 2026-12-01 (keyring, https); run `gh auth setup-git` so git uses it
 GLab.GLab                     # logged in to gitlab.motewiki.cn, the sync path
+
+# --- .NET ---
+Microsoft.DotNet.SDK.8          # 8.0.428; installed 2026-12-01, needed by VibeAccess (net8.0)
+Microsoft.DotNet.SDK.10         # 10.0.404; installed 2026-12-01, needed by Terminal.Gui >= 2.1 (net10.0)
 
 # --- build toolchain ---
 Kitware.CMake                 # portable package under %LOCALAPPDATA%\Microsoft\WinGet\Packages

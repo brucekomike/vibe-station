@@ -103,10 +103,70 @@ On Windows, verify that the Qt kit's architecture and MSVC ABI match the active 
 environment. When switching Qt versions, compilers or generators, configure a new build directory
 instead of reusing the old cache.
 
+### Debian/Ubuntu: component names do not map to installed packages
+
+Two measured gaps from a first build of a Qt Quick client on Ubuntu 26.10 (2026-12-01).
+
+`find_package(Qt6 … COMPONENTS Core Gui Network Quick QuickControls2 Test)` resolves the first three
+from `qt6-base-dev`, but **`Quick` and `QuickControls2` live in `qt6-declarative-dev`**. The failure is
+`Could NOT find Qt6Quick (missing: Qt6Quick_DIR)`, and it hides well: the machine already had the
+*runtime* module `qml6-module-qtquick-controls`, so a running QML app is no evidence that a build works.
+A component name appears in no installed package name, so "what is present" never reveals "what is missing".
+
+Second gap: `find_package` is not the full dependency list. Once the Qt components resolved, configure
+died on a **pkg-config** requirement instead:
+
+```text
+Checking for module 'libsecret-1'
+  Package 'libsecret-1' not found
+CMake Error at FindPkgConfig.cmake:1093: The following required packages were not found:
+   - libsecret-1
+Call Stack: CMakeLists.txt:37 (pkg_check_modules)
+```
+
+Read both `find_package` and `pkg_check_modules` lines before calling an environment ready —
+`libsecret-1` needs `libsecret-1-dev`, and neither name contains the other.
+
+### Qt keyword macros rewrite C-library identifiers
+
+The worst-looking error of the build pointed at a system header and named no culprit:
+
+```text
+/usr/include/glib-2.0/gio/gdbusintrospection.h:157:25: error: expected unqualified-id before 'public'
+```
+
+Line 157 is `GDBusSignalInfo **signals;`. Qt's `qtmetamacros.h` does `#define signals Q_SIGNALS`, and
+`Q_SIGNALS` expands to `public:`, so the translation unit contained `… **public: ;` mid-struct. The
+project's own include order caused it: the source included its header (which pulls Qt) *before*
+`<libsecret/secret.h>` (which pulls gio).
+
+Diagnose it by compiling three minimal translation units rather than by reading the message —
+Qt-then-C-library fails, C-library-then-Qt compiles. Fix it with a scoped macro guard rather than by
+reordering, because a reordering silently rots the next time anyone adds a Qt header:
+
+```cpp
+#pragma push_macro("signals")
+#undef signals
+#include <libsecret/secret.h>
+#pragma pop_macro("signals")
+```
+
+The same hazard class applies to `slots`, `emit`, `foreach` and `final` against any C library that uses
+those words as identifiers.
+
+### An exit status is not a test result
+
+When the configure step failed, `ctest` still exited **0** and printed `No tests were found!!!` — there
+was no `build.ninja`, so no test existed to run. Treat a runner's exit code as evidence only together with
+the count line (`100% tests passed, 0 failed out of 6`), and assert on that count in scripts.
+
 ## inspect versions and paths
 
 ```bash
 cmake --version
+pkg-config --modversion Qt6Core libsecret-1        # dev packages present?
+ls /usr/lib/x86_64-linux-gnu/cmake/Qt6*/Qt6*Config.cmake   # which components CMake can see
+ctest --test-dir build --output-on-failure | tail -3       # read the count, not the code
 ```
 
 Platform-specific Qt and compiler inspection commands live with their setup instructions; use those
