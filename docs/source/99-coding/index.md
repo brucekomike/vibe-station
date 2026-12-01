@@ -8,7 +8,7 @@ nothing here is platform-specific. every command below was run on the [ubuntu st
 with `git` 2.55.0, `gh` 2.102.0 and `glab` 1.53.0, and none of them depends on a path unique to
 that machine. how the two forge CLIs get installed is in
 [ubuntu git clis](../00-ubuntu/40-git-cli.md); how they authenticate and pick a host is in
-[repo access](../20-common/10-repo-access.md). what they do to a repository's lifecycle is here.
+[repo access](../90-common/10-repo-access.md). what they do to a repository's lifecycle is here.
 
 ## at a glance
 

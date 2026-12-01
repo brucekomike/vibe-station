@@ -116,7 +116,7 @@ GITLAB_HOST=gitlab.ossmedia.cn glab api projects/:id/repository/branches/main --
 ````{note}
 an API call proves what the *server* holds. `gh auth status` and `glab auth status` read the local
 credential store and succeed offline, so they prove a token exists, not that the forge is reachable
-— see the warning in [repo access](../20-common/10-repo-access.md).
+— see the warning in [repo access](../90-common/10-repo-access.md).
 ````
 
 ## no remote is not the same as up to date

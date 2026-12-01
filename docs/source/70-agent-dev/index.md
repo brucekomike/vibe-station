@@ -41,4 +41,4 @@ two rules come out of this and both are enforced by measurement rather than tast
 that has not been built against is marked as such, see
 [is it pushed?](../99-coding/20-is-it-pushed.md) for the same argument about commits. and an agent that
 needs a package manager which requires elevation hands the command to a person instead of guessing at
-credentials — [repo access](../20-common/10-repo-access.md) covers the auth side of that.
+credentials — [repo access](../90-common/10-repo-access.md) covers the auth side of that.
