@@ -105,15 +105,23 @@ fatal: unable to access 'https://github.com/brucekomike/vibe-access-client-winui
 Recv failure: Connection was reset
 ```
 
-And a first `dotnet test` on `main` is worthless anyway, because `tests/` exists only on
-`brucekomike/bt-winui`:
+````{warning}
+**The claim that used to sit here — "the test project exists only on `brucekomike/bt-winui`" — was
+wrong, and the evidence I gave for it was my own broken clone.** `tests/VibeAccess.Core.Tests` is
+tracked on `origin/main` (`ca5d568`, whose own message says *63 Core tests*); `git cat-file -e`
+confirms it on both refs. The `MSB1009` I read as proof came from a directory left behind by an
+aborted `git clone` — a partial checkout with no `.git`, which I had earlier mis-reported as
+`Test-Path` success.
 
 ```text
 MSBUILD : error MSB1009: Project file does not exist.
   Switch: tests\VibeAccess.Core.Tests
 ```
 
-that failure arrived before any compile error, which is how the branch question got caught.
+What the branch actually adds is the BitTorrent suites (`BencodeTests`, `BtDownloadTests`,
+`IndexBtTests`, `InstallerBtTests`, `TorrentPinTests`), which is why the count differs: **63 tests on
+`main`, 108 on `brucekomike/bt-winui`.** The real lesson is narrower and still worth keeping — check
+that a checkout is a repository (`git rev-parse`) before diagnosing the code inside it.
 
 the apt line I handed over — `cmake ninja-build qt6-base-dev libgtk-4-dev libadwaita-1-dev` — was run by
 the owner and **was incomplete**. Verified afterwards: `cmake 4.3.4`, `ninja 1.13.2`, Qt 6.11.2
