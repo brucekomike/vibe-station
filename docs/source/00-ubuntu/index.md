@@ -48,6 +48,14 @@ docker --version; terraform --version | head -1
 anything that prints nothing is not on `PATH` — see [base system](10-base.md) for where the
 wrappers live.
 
+## optional project toolchains
+
+These are installed only when a project needs them, not part of the workstation's base inventory:
+
+| workflow | dependencies | page |
+| --- | --- | --- |
+| Qt 6 C++ | CMake, C++17 compiler, Qt Widgets / Test | [Qt C++ development](70-qt-cmake.md) |
+
 ```{toctree}
 :hidden:
 :maxdepth: 2
@@ -57,4 +65,5 @@ wrappers live.
 40-git-cli
 50-docs-build
 60-infra-net
+70-qt-cmake
 ```

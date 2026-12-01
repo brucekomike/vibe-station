@@ -1,7 +1,7 @@
 # git CLIs
 
 Apple's command line tools provide Git; Homebrew provides the GitHub and GitLab clients. Authentication
-and host-selection guidance is cross-platform and lives in [repo access](../20-common/10-repo-access.md).
+and host-selection guidance is cross-platform and lives in [repo access](../90-common/10-repo-access.md).
 
 | tool | version observed 2026-11-28 | source | check |
 | --- | --- | --- | --- |

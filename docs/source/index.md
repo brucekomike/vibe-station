@@ -18,8 +18,8 @@ hide-toc: true
 ```
 
 ```{toctree}
-:caption: shared
+:caption: common
 :hidden:
 :maxdepth: 2
-20-common/index
+90-common/index
 ```

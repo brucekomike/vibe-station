@@ -18,6 +18,7 @@ page re-read the installed versions.
 | dev | Bash | 5.3.20 | Homebrew | [developer tools](30-dev-tools.md) |
 | dev | Node.js | 26.13.1 | Homebrew | [developer tools](30-dev-tools.md) |
 | dev | Python | 3.12.16 and 3.15.2 | Homebrew | [developer tools](30-dev-tools.md) |
+| dev | Qt 6 (`qtbase`) | 6.x | Homebrew | [developer tools](30-dev-tools.md) |
 | git | Git | 2.54.0 (Apple Git) | Xcode command line tools | [git CLIs](40-git-clis.md) |
 | git | `gh` / `glab` | 2.103.3 / 1.126.0 | Homebrew | [git CLIs](40-git-clis.md) |
 

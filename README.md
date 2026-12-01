@@ -12,11 +12,13 @@ holds on every machine.
 
 - `docs/source/00-ubuntu/` — the ubuntu tool chain, one page per layer
 - `docs/source/50-macos/` — Apple Silicon macOS and Homebrew
-- `docs/source/20-common/` — cross-platform tool notes (repo access: gh, glab)
 - `docs/source/51-macos-legacy/` — the macports tool chain, one page per layer
+- `docs/source/90-common/` — cross-platform tool notes and workflows
 - `src/macos/Brewfile` — the reproducible baseline of Homebrew developer formulae
 - `src/macos-legacy/` — the setup scripts the macos pages include with `{literalinclude}`;
   edit scripts here, never inside the markdown
+- `.agents/skills/` — `workflow-read` and `workflow-doc` agent skills for reading and authoring station toolchains
+- `bin/install-skills.sh` / `install.sh` — manual installer for workstation agent skills
 - `docs/source/conf.py` — sphinx configuration, edit inside the `## change required` blocks
 - `bin/` — build, live-reload and packaging helpers inherited from the template
 - `.github/workflows/build.yml` — builds and publishes to github pages on push to `main`
