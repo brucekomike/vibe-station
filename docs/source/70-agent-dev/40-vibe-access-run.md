@@ -12,7 +12,7 @@ below that says it was tested has been tested.
 | `vibe-access-client-gtk` | ubuntu | `brucekomike/bt-gtk` | `cargo test` | **pass** — `55 passed; 0 failed` |
 | `vibe-access-client-gtk` | ubuntu | `main` | `cargo test --features gui` | **pass** (re-measured after `apt install`) — exit 0, `25 passed; 0 failed`, and it really did compile `gtk4-sys v0.9.6` |
 | `vibe-access-client-swiftui` | macOS `mac-station` | `main` | `swift build` / `swift test` | **pass** — `Executed 31 tests, with 0 failures` |
-| `vibe-access-client-qt` | ubuntu | `main` | `cmake -G Ninja` / `ctest` | **configure failed** — `Could NOT find Qt6Quick (missing: Qt6Quick_DIR)`; one package short, see below |
+| `vibe-access-client-qt` | ubuntu | `main` | `cmake -G Ninja` / `cmake --build` / `ctest` | **pass** — `100% tests passed, 0 failed out of 6` (semver, brand, catalog, ed25519, oss, installer), after one include-order bug |
 | `vibe-access-client-winui3` | windows | `brucekomike/bt-winui` | `dotnet test` | **not run** — SDK installed, but the repository could not be cloned (see below) |
 | `vibe-access-docs` | any | — | — | prose only, nothing to execute |
 
@@ -116,6 +116,29 @@ QML module `qml6-module-qtquick-controls` already is. So the remaining ask is na
 ```bash
 sudo apt install -y qt6-declarative-dev
 ```
+
+## the qt bug: a Qt macro eating a glib field name
+
+After `qt6-declarative-dev` and `libsecret-1-dev` landed, configure passed but the build died with a
+message that names neither cause nor culprit:
+
+```text
+/usr/include/glib-2.0/gio/gdbusintrospection.h:157:25: error: expected unqualified-id before 'public'
+```
+
+Line 157 there is `GDBusSignalInfo **signals;`. `qtmetamacros.h:44` defines
+`#define signals Q_SIGNALS`, and `Q_SIGNALS` expands to `public:` — so Qt's keyword macro rewrote a
+glib struct field mid-declaration. `secretstore.cpp` includes its own header, which pulls Qt, before
+`<libsecret/secret.h>`, which pulls gio; the order is the whole bug.
+
+Proved with three minimal translation units rather than by reasoning: Qt-then-libsecret **fails**,
+libsecret-then-Qt **compiles**, and wrapping the libsecret include in
+`#pragma push_macro("signals") / #undef signals / … / #pragma pop_macro("signals")` **compiles**.
+The fix is that wrapper (branch `brucekomike/qt-include-order` in the client repo), because reordering
+includes would silently rot the next time someone adds a Qt header.
+
+This is the general shape of a Qt-plus-C-library collision: the error points at a system header, and
+the responsible definition lives in a macro you never wrote.
 
 ````{caution}
 The run reported `CTEST_RC=0` after that failure, and it meant nothing: with no `build.ninja` there were
