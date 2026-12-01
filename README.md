@@ -15,6 +15,8 @@ station — plus a **common** section for tool knowledge that holds on every mac
 - `docs/source/51-macos-legacy/` — the macports tool chain, one page per layer
 - `docs/source/99-coding/` — not a platform: the repository lifecycle around them all (creating a
   repo, proving a push landed, syncing a fork)
+- `docs/source/70-agent-dev/` — not a platform either: using all three stations at once, driven by
+  agents, to build and test one native-per-platform product; includes the vibe-access run
 - `src/macos-legacy/` — the setup scripts the macos pages include with `{literalinclude}`;
   edit scripts here, never inside the markdown
 - `src/windows/` — the windows helper scripts and the tool-chain verification pass
