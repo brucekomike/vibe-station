@@ -102,7 +102,8 @@ measured, not inferred:
   [the vibe-access run](40-vibe-access-run.md).
 
   ````{note}
-  Pick the SDK major deliberately: winget offers `Microsoft.DotNet.SDK.10` at **10.0.404**, and
-  Terminal.Gui ships `net10.0` from 2.1.0 onward (`2.0.0` was the last `net8.0`). A .NET 8 SDK cannot
-  build against a net10-only package.
+  Pick the SDK major deliberately: Terminal.Gui ships `net10.0` from 2.1.0 onward (`2.0.0` was the last
+  `net8.0`), so a .NET 8 SDK cannot build against a current Terminal.Gui. As of 2026-12-01 the box has
+  **both** — `dotnet --list-sdks` returns `8.0.428` and `10.0.404` — because the owner chose to unify the
+  .NET clients on net10 rather than pin an old library.
   ````
