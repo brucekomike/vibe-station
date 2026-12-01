@@ -23,7 +23,7 @@ versions below were read off the machine on **2026-11-06**.
 | base | python3 | 3.14.8 | apt | [base system](10-base.md) |
 | agent | qwen-code | 0.26.7 | standalone installer | [agent clis](20-agent-cli.md) |
 | agent | orca | 1.4.244 | appimage | [agent clis](20-agent-cli.md) |
-| skills | mw-skills | git `main` | `install.sh` | [agent skills](30-agent-skills.md) |
+| skills | bk-skills bundle | rolling `latest` | checksum-verified release | [agent skills](30-agent-skills.md) |
 | git | gh | 2.102.0 | apt | [git clis](40-git-cli.md) |
 | git | glab | 1.53.0 | apt | [git clis](40-git-cli.md) |
 | docs | sphinx | 9.1.1 | pip into `~/.venv` | [docs build chain](50-docs-build.md) |
@@ -48,6 +48,14 @@ docker --version; terraform --version | head -1
 anything that prints nothing is not on `PATH` — see [base system](10-base.md) for where the
 wrappers live.
 
+## optional project toolchains
+
+These are installed only when a project needs them, not part of the workstation's base inventory:
+
+| workflow | dependencies | page |
+| --- | --- | --- |
+| Qt 6 C++ | CMake, C++17 compiler, Qt Widgets / Test | [Qt C++ development](70-qt-cmake.md) |
+
 ```{toctree}
 :hidden:
 :maxdepth: 2
@@ -57,4 +65,5 @@ wrappers live.
 40-git-cli
 50-docs-build
 60-infra-net
+70-qt-cmake
 ```

@@ -3,23 +3,29 @@
 the tool chains this station runs on — what is installed, where it lives, how it got there
 and how to prove it still works.
 
-one section per platform — **ubuntu** and the intel **macos 14 and 15 / macports** legacy
-station — plus a **common** section for tool knowledge that holds on every machine.
+one section per platform — **ubuntu**, **apple silicon macos / homebrew**, and the intel
+**macos 14 and 15 / macports** legacy station — plus a **common** section for tool knowledge that
+holds on every machine.
 <!-- end elevator-pitch -->
 
 ## layout
 
 - `docs/source/00-ubuntu/` — the ubuntu tool chain, one page per layer
 - `docs/source/40-windows/` — the windows tool chain, one page per layer
-- `docs/source/20-common/` — cross-platform tool notes (repo access: gh, glab)
+- `docs/source/50-macos/` — Apple Silicon macOS and Homebrew
 - `docs/source/51-macos-legacy/` — the macports tool chain, one page per layer
+- `docs/source/20-common/` — cross-platform tool notes (repo access: gh, glab)
+- `docs/source/90-common/` — cross-platform tool notes and workflows
 - `docs/source/99-coding/` — not a platform: the repository lifecycle around them all (creating a
   repo, proving a push landed, syncing a fork)
 - `docs/source/70-agent-dev/` — not a platform either: using all three stations at once, driven by
   agents, to build and test one native-per-platform product; includes the vibe-access run
+- `src/macos/Brewfile` — the reproducible baseline of Homebrew developer formulae
 - `src/macos-legacy/` — the setup scripts the macos pages include with `{literalinclude}`;
   edit scripts here, never inside the markdown
 - `src/windows/` — the windows helper scripts and the tool-chain verification pass
+- `.agents/skills/` — `workflow-read` and `workflow-doc` agent skills for reading and authoring station toolchains
+- `bin/install-skills.sh` / `install.sh` — manual installer for workstation agent skills
 - `docs/source/conf.py` — sphinx configuration, edit inside the `## change required` blocks
 - `bin/` — build, live-reload and packaging helpers inherited from the template
 - `.github/workflows/build.yml` — builds and publishes to github pages on push to `main`

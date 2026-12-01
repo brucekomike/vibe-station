@@ -18,7 +18,7 @@ sudo apt install git gh glab
 
 everything after installation — `gh auth login`, per-instance `glab auth login`, credential
 helper lines, glab host flags, per-host wrappers, aliases, repo-create traps — is the same on
-every machine and lives in [repo access](../20-common/10-repo-access.md).
+every machine and lives in [repo access](../90-common/10-repo-access.md).
 
 ## network path
 

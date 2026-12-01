@@ -123,6 +123,26 @@ generator and one compiler then cover every plugin target, and there is no per-c
 detection in the cache. There is no `make` on this machine either, so a project's POSIX `Makefile`
 is not a build entry point here — see [docs build chain](50-docs-build.md).
 
+## Qt 6 desktop projects
+
+Kore is a C++17 Qt Widgets application; CMake requires Qt 6 `Widgets` and `Test`. Its Windows CI
+uses Qt 6.8.3 with the `win64_msvc2022_64` kit through `install-qt-action@v4` on `windows-2022`.
+For local builds, install a Qt 6 kit matching the active x64 MSVC toolchain; the machine's default
+VS 2026 compiler and the CI's VS 2022 Qt kit are distinct toolchain choices.
+
+After entering a matching Visual Studio developer environment, set `CMAKE_PREFIX_PATH` to the Qt
+kit root if CMake does not discover Qt automatically:
+
+```powershell
+cmake -S . -B build\qt6 -DCMAKE_PREFIX_PATH="C:\Qt\6.8.3\msvc2022_64"
+cmake --build build\qt6 --config Release --parallel
+ctest --test-dir build\qt6 -C Release --output-on-failure
+```
+
+Adjust the prefix and configuration to the installed kit. Confirm the selected compiler and Qt
+package in `CMakeCache.txt` before troubleshooting the source; see the
+[cross-platform Qt workflow](../90-common/40-qt-development.md).
+
 ## a toolchain switch invalidates more than the top cache
 
 ```bash

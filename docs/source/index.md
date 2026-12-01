@@ -13,14 +13,15 @@ hide-toc: true
 :maxdepth: 2
 00-ubuntu/index
 40-windows/index
+50-macos/index
 51-macos-legacy/index
 ```
 
 ```{toctree}
-:caption: shared
+:caption: common
 :hidden:
 :maxdepth: 2
-20-common/index
+90-common/index
 ```
 
 ```{toctree}

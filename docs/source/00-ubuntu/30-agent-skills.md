@@ -7,9 +7,9 @@ directories, and knowing which client reads which one is the whole game.
 
 | path | layout | read by | currently holds |
 | --- | --- | --- | --- |
-| `~/.agents/skills/` | canonical, client-agnostic | qwen-code, opencode, other agent-skills clients | `computer-use`, `find-skills`, `orca-cli`, `orchestration` |
-| `~/.qwen/skills/` | symlinks into `~/.agents/skills/` | qwen-code | `find-skills`, `orca-cli`, `orchestration` |
-| `~/.claude/skills/` | copies *or* symlinks | claude code | `wiki-read`, `wiki-search`, `wiki-category`, `wiki-edit`, `wiki-plan` |
+| `~/.agents/skills/` | canonical, client-agnostic | qwen-code, opencode, other agent-skills clients | `deck`, `mission-kickoff`, `wiki-*` |
+| `~/.qwen/skills/` | symlinks into `~/.agents/skills/` | qwen-code | same bundle skills |
+| `~/.claude/skills/` | symlinks into `~/.agents/skills/` | claude code | same bundle skills |
 
 inspect all three at once:
 
@@ -27,6 +27,55 @@ bash ~/.claude/skills/wiki-read/scripts/wiki-read.sh "Main Page"
 ```
 ````
 
+## bk-skills bundle
+
+`bk-skills` is the primary install and update path for the cross-agent skill set. The bundle carries
+the shared config loader plus the `deck`, `mission-kickoff` and five `wiki-*` skills. The individual
+skill repositories remain their source of truth; the bundle records their resolved commits in
+`bundle-metadata.txt`.
+
+| | |
+| --- | --- |
+| source | <https://github.com/brucekomike/bk-skills> |
+| local checkout | `~/Workspace/bk-skills/bk-skills` |
+| install scope | user-wide: `~/.agents/skills/`, linked into Claude Code and Qwen Code |
+| shared loader | `~/.config/skill-config/loader.sh` |
+
+Install or update from a checkout:
+
+```bash
+bash scripts/install-bundle.sh --latest
+```
+
+Or download and install the release manually:
+
+```bash
+gh release download --repo brucekomike/bk-skills \
+  --pattern '*.tar.gz' --pattern '*.tar.gz.sha256'
+sha256sum -c bk-skills-latest.tar.gz.sha256
+bash scripts/install-bundle.sh ./bk-skills-latest.tar.gz
+```
+
+The installer checks the downloaded bundle digest and the loader checksum, then installs skills in
+the canonical directory and creates Claude/Qwen compatibility symlinks. Verify the resulting
+layout; every skill should have its own `SKILL.md`:
+
+```bash
+find ~/.agents/skills -mindepth 2 -maxdepth 2 -name SKILL.md -print | sort
+ls -l ~/.claude/skills ~/.qwen/skills
+test -f ~/.config/skill-config/loader.sh && echo 'shared loader: ok'
+```
+
+````{warning}
+Keep any locally customized skill directory outside `~/.agents/skills/` before updating. The
+bundle installer replaces same-named skills. On macOS, verify the per-skill layout after running it;
+a successful download and checksum alone do not prove the skills were installed correctly:
+
+```bash
+test -f ~/.agents/skills/deck/SKILL.md
+```
+````
+
 ## mw-skills
 
 a cross-agent set of MediaWiki skills: read, search, browse categories, edit and plan from wiki
@@ -34,41 +83,12 @@ pages.
 
 | | |
 | --- | --- |
-| source | <https://github.com/brucekomike/mw-skills> |
-| local clone | `~/Workspace/om/mw-skills` |
+| source | <https://github.com/brucekomike/mw-skills> (included in the bk-skills bundle) |
 | prerequisites | `curl`, `jq` — both from apt, see [base system](10-base.md) |
 
-### install
-
-```bash
-git clone https://github.com/brucekomike/mw-skills.git
-cd mw-skills
-bash install.sh
-```
-
-`install.sh` is idempotent and does five things:
-
-1. creates `~/.agents/skills/`, `~/.claude/skills/` and `~/.config/mw-skills/`
-2. removes leftover `~/.claude/commands/{mw-read,mw-search,mw-edit,mw-exec}.md` from older versions
-3. removes the renamed `wiki-exec` skill (now `wiki-plan`)
-4. for each skill: copies `.agents/skills/<name>` into `~/.agents/skills/<name>`, then replaces
-   `~/.claude/skills/<name>` with a symlink to that copy
-5. creates `~/.config/mw-skills/config.sh` from the bundled `config.sh.example` with mode `600`,
-   but only if it does not exist yet — an existing config is never overwritten
-
-````{warning}
-an install that predates step 4 leaves **real directories** in `~/.claude/skills/` and nothing in
-`~/.agents/skills/`, so the wiki skills are reachable only by claude code. that is the state this
-box is in:
-
-```bash
-ls -ld ~/.claude/skills/wiki-read     # drwxrwxr-x — a directory, not a symlink
-ls -d ~/.agents/skills/wiki-* 2>/dev/null || echo "(none)"
-```
-
-re-running `bash install.sh` converges it: the copies are removed and replaced by symlinks into
-`~/.agents/skills/`, which makes the same skills visible to every agent-skills client.
-````
+Install the skill set through the [bk-skills bundle](#bk-skills-bundle). The original repository
+remains the source of truth when developing or validating the MediaWiki skills; it is no longer the
+normal machine-install path.
 
 ### the five skills
 
