@@ -96,10 +96,12 @@ measured, not inferred:
   No .NET SDKs were found.
   ```
 
-  `Microsoft.DotNet.SDK.8` was installed during this run and `dotnet --list-sdks` now reports
-  `8.0.428 [C:\Program Files\dotnet\sdk]`, so that blocker is closed. **The windows blocker is now the
-  repository, not the toolchain** — github's git endpoint is reset on this box, see
-  [the vibe-access run](40-vibe-access-run.md).
+  `Microsoft.DotNet.SDK.8` was installed during this run, and `dotnet --list-sdks` now reports both
+  `8.0.428` and `10.0.404` (`winget list --id` confirms both came from the winget source), so the .NET
+  toolchain is not the windows blocker. The repository appeared to be, because an **unauthenticated**
+  `git clone` of a private repo died with `Recv failure: Connection was reset` — but `gh auth setup-git`
+  made the same clone succeed at once. See
+  [the vibe-access run](40-vibe-access-run.md) for the correction and its caveat.
 
   ````{note}
   Pick the SDK major deliberately: Terminal.Gui ships `net10.0` from 2.1.0 onward (`2.0.0` was the last

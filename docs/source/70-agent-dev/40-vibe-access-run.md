@@ -13,7 +13,7 @@ below that says it was tested has been tested.
 | `vibe-access-client-gtk` | ubuntu | `main` | `cargo test --features gui` | **pass** (re-measured after `apt install`) — exit 0, `25 passed; 0 failed`, and it really did compile `gtk4-sys v0.9.6` |
 | `vibe-access-client-swiftui` | macOS `mac-station` | `main` | `swift build` / `swift test` | **pass** — `Executed 31 tests, with 0 failures` |
 | `vibe-access-client-qt` | ubuntu | `main` | `cmake -G Ninja` / `cmake --build` / `ctest` | **pass** — `100% tests passed, 0 failed out of 6` (semver, brand, catalog, ed25519, oss, installer), after one include-order bug |
-| `vibe-access-client-winui3` | windows | `brucekomike/bt-winui` | `dotnet test` | **not run** — SDK installed, but the repository could not be cloned (see below) |
+| `vibe-access-client-winui3` | windows | `brucekomike/bt-winui` | `dotnet test` | **cloned and running** — `b69493d` after `gh auth setup-git`; the earlier "endpoint is reset" conclusion below was wrong |
 | `vibe-access-docs` | any | — | — | prose only, nothing to execute |
 
 ## the two passes that are narrower than they look
@@ -77,19 +77,36 @@ transcript of one moment; `dotnet --list-sdks` is the state.** Read the state be
 conclusion, and never trust a scrolled-back frame of a terminal you are polling.
 ````
 
-what *is* blocking the windows lane is the repository, not the toolchain. `Invoke-WebRequest
-https://github.com` returns **200** there, yet git's smart-HTTP endpoint is reset:
+````{warning}
+**The "no github access on this box" conclusion below was wrong, and it is kept here because the way it
+went wrong is the lesson.** After `gh auth status` showed the account logged in (keyring, https),
+`gh auth setup-git` was run and the *same* clone command succeeded immediately:
+
+```text
+CLONE2_OK b69493d
+```
+
+So the `Recv failure: Connection was reset` was not a blanket block on git's smart-HTTP endpoint. The
+likely cause is that **the clone was unauthenticated against a private repository**, and the reset is how
+this network path answers that — `winget`, `Invoke-WebRequest https://github.com` and the `gh` API all
+worked the whole time because they carry credentials or hit different endpoints.
+
+Honest caveat: two things changed between the failing and succeeding runs — the credential helper was
+configured **and** the `-c http.version=HTTP/1.1` flag was dropped. This is not a controlled experiment,
+so treat "the credential helper is the fix" as strong evidence, not proof. The practical rule stands
+either way: on a box where `gh` is authenticated, run `gh auth setup-git` before scripting `git`.
+````
+
+The original observations, for the record. `Invoke-WebRequest https://github.com` returned **200** while an
+unauthenticated git clone failed:
 
 ```text
 fatal: unable to access 'https://github.com/brucekomike/vibe-access-client-winui3.git/':
 Recv failure: Connection was reset
 ```
 
-`-c http.version=HTTP/1.1` (which rescued the mac) and a `--depth 1` retry did not change it. So on this
-box the honest statement is the one already in [40-windows](../40-windows/index.md): it has no github
-access worth scripting. Getting code onto it means either a proxy the box can reach, an SSH remote that
-survives the reset, or a LAN transfer from another station — and a first `dotnet test` on `main` is
-worthless anyway, because `tests/` exists only on `brucekomike/bt-winui`:
+And a first `dotnet test` on `main` is worthless anyway, because `tests/` exists only on
+`brucekomike/bt-winui`:
 
 ```text
 MSBUILD : error MSB1009: Project file does not exist.
