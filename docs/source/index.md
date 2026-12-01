@@ -29,3 +29,10 @@ hide-toc: true
 :maxdepth: 2
 99-coding/index
 ```
+
+```{toctree}
+:caption: fleet
+:hidden:
+:maxdepth: 2
+70-agent-dev/index
+```
