@@ -72,6 +72,69 @@ regression coverage.
 - When incidents happen, restore service first, communicate clearly, then investigate contributing
   system factors without blame. Turn lessons into a prioritized follow-up, not just a postmortem.
 
+## mirroring container images (OCI)
+
+measured against `registry:2` and public mirrors; every tool below exited 0 including the ones
+that silently changed the artefact.
+
+### which copy recipes keep the digest
+
+| recipe | index digest | plain HTTP to a routable address |
+| --- | --- | --- |
+| `skopeo copy --all --dest-tls-verify=false` | **preserved** | works |
+| `skopeo copy` without `--all` | **changed** — picks the host platform, re-serialises | works |
+| `docker buildx imagetools create` | **preserved** | fails (`server gave HTTP response to HTTPS client`); loopback or TLS only |
+| `docker pull` + `tag` + `push` | **changed** (single-platform manifest) | works via daemon `insecure-registries` |
+| `buildx imagetools create --platform …` | **changed** — re-wraps the child in a fresh index | same limitation |
+
+"mirror and pin by upstream digest" and "store only one platform" are mutually exclusive —
+filtering rewrites the manifest. multi-platform copies store every platform's blobs (measured
+5.65× the amd64-compressed figure overall) plus buildkit `unknown/unknown` attestation children;
+`BUILDX_NO_DEFAULT_ATTESTATIONS=1` avoids the attestation manifest changing what a tag resolves to.
+always **read the digest back from the destination** (`Docker-Content-Digest`). the source half
+needs `--src-tls-verify=false` too when the seed registry is HTTP — a hardcoded `true` makes an
+airgapped LAN untestable, which reads like a missing network rather than a flag.
+
+### garbage collection: never `--delete-untagged` on a multi-platform store
+
+only the index carries a tag, so `--delete-untagged` deletes the untagged child manifests first;
+the mark phase can no longer walk index → child and removes **every blob** (measured: 1.5 GB →
+7.3 MB, exit 0, catalog and manifest GETs still 200, all blobs 404). plain GC is the safe default
+("N blobs marked, 0 eligible"). capture the collector's full log — a `tail` hides the summary —
+and end every prune by verifying blobs, not manifests. related: `DELETE` is keyed by digest (two
+tags sharing one cannot be separated), needs `delete.enabled: true` (else 405), and blobs only go
+during an offline GC with the serving container stopped.
+
+### acceptance is a blob probe, not a tag check
+
+a mirrored tag can pass every manifest-level check — tag lists, platform counts, byte-identical
+manifests — while every layer/config blob 404s (`BLOB_UNKNOWN` at pull time). for each selected
+platform, resolve the manifest and fetch every `.config.digest` and `.layers[].digest`, requiring
+200/206. use a **ranged 1-byte GET**, not HEAD: blob HEAD answers 307 to an object-store URL
+pre-signed for GET, so HEAD-only probes report false negatives. a sync whose idempotence test
+reads only tag→digest will report green over a broken store — it needs a force flag.
+
+### probe traps that read as "image missing"
+
+- **401 is an auth result, not an existence result.** CN pull-through mirrors gate
+  `/v2/…/manifests/` behind the bearer-token flow and answer 401 for present *and* absent tags
+  alike; coverage is per-repository, not global. always send a control request for a known-good
+  tag; only a 404 after successful auth means absent.
+- **GHCR answers `HEAD /v2/` with 405 and no `WWW-Authenticate`** — token discovery must use a GET
+  (`curl -o /dev/null -D -`), with known-token fallbacks (`ghcr.io/token`, `quay.io/v2/auth`,
+  `auth.docker.io/token`).
+- **sub-manifests need the OCI `Accept` media type**; `registry:2` 404s an OCI manifest when the
+  header omits it (`MANIFEST_UNKNOWN` — distinct from `NAME_UNKNOWN`). send both OCI and docker
+  media-type families. the index alone gives the manifest size (~6 kB), not the payload: sum
+  `layers[].size + config.size` from the platform manifest, and treat `size=0` as probe failure.
+- **`docker save` from a containerd image store can export missing layer blobs** — the manifest
+  references digests absent from the tarball; `sha256sum -c` passes, `docker load` prints "Loaded
+  image", the image ID matches, and only unpacking fails. a `--platform` pull can fail save
+  outright (`NotFound` on the *other* platform's manifest; inspect reads layers=0). verify the
+  tarball self-consistently (every blob name in the manifest exists in the tar), or skip the local
+  store: `skopeo copy --override-os linux --override-arch <arch> docker://<img> docker-archive:/xfer/img.tar:<img>`.
+  on a target that can reach a mirror, an explicit mirror pull there is simpler than any relay.
+
 ## lightweight release checklist
 
 - [ ] User outcome and acceptance criteria are clear.

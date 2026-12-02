@@ -54,7 +54,9 @@ These are installed only when a project needs them, not part of the workstation'
 
 | workflow | dependencies | page |
 | --- | --- | --- |
+| PDF / LaTeX reports | libreoffice, texlive + latexmk (apt), pymupdf | [pdf and latex toolchain](55-pdf-latex.md) |
 | Qt 6 C++ | CMake, C++17 compiler, Qt Widgets / Test | [Qt C++ development](70-qt-cmake.md) |
+| local LLM | llama.cpp source build, CUDA toolkit | [local LLM toolchain](80-local-llm.md) |
 
 ```{toctree}
 :hidden:
@@ -64,6 +66,8 @@ These are installed only when a project needs them, not part of the workstation'
 30-agent-skills
 40-git-cli
 50-docs-build
+55-pdf-latex
 60-infra-net
 70-qt-cmake
+80-local-llm
 ```

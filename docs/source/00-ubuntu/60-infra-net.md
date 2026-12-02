@@ -72,6 +72,74 @@ LISTEN 0 4096 *:7897 *:* users:(("verge-mihomo",pid=8481,fd=8))
 if that line is empty, mihomo is not running and every proxied command — docker pulls included —
 will time out rather than fail fast.
 
+### offline proofs: `--internal` networks
+
+to prove "works offline", `docker network create --internal` is the mechanism: it removes the
+bridge's default route and masquerade, leaving a link route only. unprivileged user namespaces
+(`unshare -rn`) may be blocked (`write failed /proc/self/uid_map: Operation not permitted`), so the
+netns trick is not a fallback.
+
+- a proxy env var is a *request* not to leave; a missing route is a *fact*. assert egress failure
+  positively in every test run.
+- useful asymmetry: a container on an internal network **can still reach the bridge gateway IP**
+  (the host) — it is on-link. run real mirror services on the host and point isolated clients at
+  `172.x.0.1:PORT`.
+- `-p` publishing silently does nothing for a container whose only network is internal (no mapping
+  in `docker ps`); the host reaches the container IP directly.
+- docker's auto pool (172.17–172.31) can be crowded; a collision surfaces as
+  `Pool overlaps with other one on this address space` — pick outside it.
+
+## apt-cacher-ng
+
+the cache layout makes "is this cache warm?" answerable:
+
+- stored paths are relative to the **Remap target's root**, not the mirror host:
+  `http://<mirror>/debian/pool/main/a/adduser/…` lands at `<CacheDir>/<remap-name>/pool/main/a/adduser/…`
+  — the `/debian` segment is not repeated. matching on "everything after the host" reports every
+  object missing from a complete cache.
+- archive filenames are **percent-escaped in the index, decoded on disk**:
+  `curl_8.14.1-2%2bdeb13u7_amd64.deb` in `Packages` vs `curl_8.14.1-2+deb13u7_amd64.deb` cached
+  (`+` and `~` are the usual ones).
+- anchor comparisons on the `pool/<section>/<src>/<file>` suffix, percent-decode first, and exclude
+  `*.head`, `_xstore/`, `Partial/` when counting payload bytes. the check is one-directional
+  (`cache ⊇ closure`); extra subtrees are not an error.
+
+## distro packaging traps
+
+- **`debian:trixie` (and `-slim`) ships no `ca-certificates` and no `/etc/ssl/certs`.** apt over
+  HTTPS dies at `apt-get update` with `certificate verify failed`, then the install reports
+  `Unable to locate package` — an exit 100 that looks like a missing package. bootstrap over plain
+  HTTP, install `ca-certificates`, then switch back. (HTTPS wheel/index fetches from the same
+  container can still work — the gap is apt's own transport.) re-check per image build; it is a
+  property of the image, not of Debian. the same image's `docker-compose-v2` apt plugin *is*
+  Compose v2 — no vendored binary needed, same as the ubuntu station.
+- **`packages.debian.org` / `packages.ubuntu.com` answer HTTP 200 for a missing package** — the
+  body's `<title>` says "Error". gate availability probes on the title (or a success marker), never
+  on the status code, and record the suite/arch it was true for.
+- **PGDG's systemd unit is `postgresql@<version>-<cluster>`**, e.g. `postgresql@17-main.service`:
+  `AssertPathExists=/etc/postgresql/%I/postgresql.conf` expands `%I` to `17/main`.
+  `systemctl start postgresql@17` aborts with "Starting requested but asserts failed" while
+  `pg_lsclusters` reports the cluster **online** — the debian wrappers talk to `pg_ctlcluster`, not
+  systemd, so the two tools appear to contradict. diagnose with
+  `grep -riE 'assert|condition' /usr/lib/systemd/system/postgresql@.service`. related:
+  `logging_collector = on` moves the log off the path the packaging expects and also surfaces as a
+  start failure — the wrapper already redirects server output, so it buys nothing here.
+
+## cargo mirrors
+
+cargo resolves a **platform-independent** dependency graph: producing a lockfile reads the index
+entry for every dependency in the union graph (windows, macos, wasm included) and only then
+declines to download inapplicable tarballs. so a vendored registry needs two different filters:
+**index = whole graph, never target-pruned; `.crate` files = target-applicable closure only.**
+pruning index entries yields `no matching package named <macOS-crate> found` even when every cached
+file is checksum-valid.
+
+if you write cfg/semver logic for the pruning: never grep a cfg expression
+(`cfg(not(all(target_arch = "wasm32", …)))` is TRUE on linux/amd64 — evaluate against the build
+triple, keep anything undecidable); the sparse protocol splits feature lists into a `features2`
+map; and `^1`, `~2`, `=1.2` are legal bare-major bounds (1.0.0 / 2.0.0 / 1.2.0). unit-test negative
+cfgs, bare majors and `features2` before trusting a green run.
+
 ## terraform
 
 version **1.16.6**, installed as a standalone binary; no package owns it:

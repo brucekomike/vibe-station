@@ -113,6 +113,36 @@ output:
 make -C docs html SPHINXOPTS="-W --keep-going"
 ```
 
+## myst gotchas (parser 5.x)
+
+verified on myst-parser 5.1.0/5.2.0 + sphinx 9.1.1 + furo. dump the live config to see what is
+actually on — myst prints `myst v5.x: MdParserConfig(...)` as the first line of every build, and
+conf names are `myst_` + field name. build with `-W` so these fail loudly instead of silently.
+
+1. **`{{ env.project }}` is not the project name.** `env` is Sphinx's `BuildEnvironment`, whose
+   `.project` is the std-domain `Project` *object* — it renders as
+   `<sphinx.project.Project object at 0x...>` with **no warning**. go through config:
+   `{{ env.config.project }}`, `{{ env.config.release }}`. `{{ env.docname }}` works directly.
+   only an *undefined* attribute warns, which is why `env.release` errors but `env.project`
+   silently emits garbage.
+2. **`~~strikethrough~~` warns on every use** (`myst.strikethrough`) — docutils has no
+   strikethrough node, so myst emits a raw `<s>` tag; the output is correct. silence it with
+   **Sphinx's** `suppress_warnings = ["myst.strikethrough"]`; the `myst_suppress_warnings`
+   parser option is a dead end under Sphinx (only the docutils branch reads it). if a corpus
+   never needs struck text, dropping `"strikethrough"` from `myst_enable_extensions` is cheaper.
+3. **`#some-heading` links need `myst_heading_anchors`** (default `0` = headings get no id).
+   set `myst_heading_anchors = 3`, or put `(label)=` above the heading and use `` {ref}`label` ``.
+4. **front matter parses leading-zero numbers as OCTAL, silently** (YAML 1.1): `code: 0167023`
+   arrives in `env.metadata` as `"60947"`. quote every digit-only front-matter value:
+   `code: "0167023"`. arbitrary front-matter keys reach `env.metadata[docname]` but **never the
+   rendered HTML** — anything a reader must see belongs in visible body markup.
+
+**demonstrating a role needs double backticks.** a page that *explains* MyST syntax writes roles
+in rendered form, and the build resolves them as live references — `` {doc}`/path` `` on the page
+becomes an unknown-target error. wrap the example in double backticks so the inline literal
+carries the single-backtick form verbatim: ```` ``{doc}`/path` `` ````. this applies inside
+fenced directive bodies too (`{tip}`/`{note}`) — the fence does not neutralise the role.
+
 ## packaging and remote deploy
 
 `bin/build-docs.sh` builds, renames the output to a stable directory name, tarballs it into
