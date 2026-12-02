@@ -106,16 +106,27 @@ the cache layout makes "is this cache warm?" answerable:
 
 ## distro packaging traps
 
-- **`debian:trixie` (and `-slim`) ships no `ca-certificates` and no `/etc/ssl/certs`.** apt over
+- **`debian:trixie` (and `-slim`) and `ubuntu:24.04` base images ship no `ca-certificates` and no
+  `/etc/ssl/certs`.** apt over
   HTTPS dies at `apt-get update` with `certificate verify failed`, then the install reports
   `Unable to locate package` — an exit 100 that looks like a missing package. bootstrap over plain
   HTTP, install `ca-certificates`, then switch back. (HTTPS wheel/index fetches from the same
   container can still work — the gap is apt's own transport.) re-check per image build; it is a
-  property of the image, not of Debian. the same image's `docker-compose-v2` apt plugin *is*
-  Compose v2 — no vendored binary needed, same as the ubuntu station.
+  property of the image, not of Debian.
 - **`packages.debian.org` / `packages.ubuntu.com` answer HTTP 200 for a missing package** — the
-  body's `<title>` says "Error". gate availability probes on the title (or a success marker), never
-  on the status code, and record the suite/arch it was true for.
+  body's `<title>` says "Error". gate availability probes on the title (a real hit reads
+  `Details of package <name> in <suite>`, ~13–18 kB; a miss is an ~1.8 kB "Error" page), never
+  on the status code, and record the suite/arch it was true for. prefer a real archive query
+  (`apt-cache show`, the Packages index) when the machine has one.
+- **Debian trixie renames and splits packages relative to ubuntu noble.** `docker-compose`
+  (2.26.1, `pool/main`) *is* Go Compose v2 installed as the CLI plugin — the package name
+  `docker-compose-v2` does not exist there, and no vendoring is needed. `docker.io` ships only
+  `dockerd`: the client is a separate `docker-cli` package, so installing only `docker.io` leaves
+  **no `docker` command at all**. `openjdk-17-jdk-headless` is absent (trixie offers 21/25, and the
+  21 candidate resolves through `debian-security`, making that pocket load-bearing); python3 is
+  3.13, silently invalidating wheel URLs pinned to cp310–cp312. a name being absent proves nothing
+  about the capability being absent — verify by installing and running in a container of the
+  target release, not by checking names against the old distro's list.
 - **PGDG's systemd unit is `postgresql@<version>-<cluster>`**, e.g. `postgresql@17-main.service`:
   `AssertPathExists=/etc/postgresql/%I/postgresql.conf` expands `%I` to `17/main`.
   `systemctl start postgresql@17` aborts with "Starting requested but asserts failed" while

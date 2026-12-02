@@ -134,6 +134,15 @@ reads only tag→digest will report green over a broken store — it needs a for
   tarball self-consistently (every blob name in the manifest exists in the tar), or skip the local
   store: `skopeo copy --override-os linux --override-arch <arch> docker://<img> docker-archive:/xfer/img.tar:<img>`.
   on a target that can reach a mirror, an explicit mirror pull there is simpler than any relay.
+- **anonymous Docker Hub pulls hit `429 TOOMANYREQUESTS`** after a few dozen manifest reads — a
+  source that worked minutes ago reads as unreachable. reuse stored credentials, and note the Hub
+  entry in `~/.docker/config.json` is keyed `https://index.docker.io/v1/`, not the bare host.
+  parse the real `realm`/`service` out of each registry's challenge instead of hardcoding one.
+- **crane**: the release asset is `go-containerregistry_<os>_<arch>.tar.gz`, not `crane_…` (which
+  404s); it extracts to a single static binary needing no root. `crane pull` writes a **docker
+  archive**, not an OCI layout. an OCI layout may reference a nested index from `index.json` —
+  skopeo/podman read it correctly; prefer `skopeo --raw` + jq over `--format` templates, whose
+  fields are not all present for every transport.
 
 ## lightweight release checklist
 
