@@ -1,14 +1,14 @@
-# coding — keeping a repository healthy
+# development — software development workflows
 
-the other sections describe how a machine gets built. this one is about what you put *on* it: a
-git repository, from the moment it exists only in one directory to the moment its commits are
-provably on a remote and published.
+the setup half of this site describes how a machine gets built. this half is about what you do
+*on* it: a git repository from the moment it exists only in one directory to the moment its
+commits are provably on a remote, and a native project from source to a tested binary.
 
 nothing here is platform-specific. every command below was run on the [ubuntu station](../00-ubuntu/index.md)
 with `git` 2.55.0, `gh` 2.102.0 and `glab` 1.53.0, and none of them depends on a path unique to
 that machine. how the two forge CLIs get installed is in
 [ubuntu git clis](../00-ubuntu/40-git-cli.md); how they authenticate and pick a host is in
-[repo access](../90-common/10-repo-access.md). what they do to a repository's lifecycle is here.
+[repo access](../80-tooling/10-repo-access.md). what they do to a repository's lifecycle is here.
 
 ## at a glance
 
@@ -17,7 +17,7 @@ that machine. how the two forge CLIs get installed is in
 | which forge, and how do I end up with a remote that actually matches this directory? | [creating a repo](10-new-repo.md) |
 | is my work actually pushed? | [is it pushed?](20-is-it-pushed.md) |
 | upstream moved — merge or rebase, and may I rewrite what I already pushed? | [sync, merge, rebase](30-sync-and-rebase.md) |
-| one tool, many workspaces — where does site config live, and what may enter the tool repo? | [vendored repos and site config](40-vendor-policy.md) |
+| how does a native CMake/Qt project build, test and deploy across the stations? | [Qt development](40-qt-development.md) |
 
 ```{toctree}
 :hidden:
@@ -25,5 +25,5 @@ that machine. how the two forge CLIs get installed is in
 10-new-repo
 20-is-it-pushed
 30-sync-and-rebase
-40-vendor-policy
+40-qt-development
 ```

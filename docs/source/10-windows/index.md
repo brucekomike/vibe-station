@@ -126,7 +126,7 @@ github is throttled from this network and deliberately not a sync target; the hu
 precisely what the repo's own `bin/` scripts assume; `jq` is missing too. the platform pages for the
 other machines carry the workflows that need
 them — [ubuntu](../00-ubuntu/index.md) for the authoring and agent chain,
-[common](../90-common/index.md) for the cross-platform parts of repo access.
+[common](../80-tooling/index.md) for the cross-platform parts of repo access.
 
 ```{toctree}
 :hidden:

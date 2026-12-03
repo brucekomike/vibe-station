@@ -168,7 +168,7 @@ sphinx-build -M html docs/source docs/build -aE -W --keep-going
 ```
 
 prints **`build succeeded`** and exits `0` with **no warning at all** — six pages under
-`40-windows/`, 23 HTML files for the whole site. Getting there took the `toctree` wiring, because the
+`10-windows/`, 23 HTML files for the whole site. Getting there took the `toctree` wiring, because the
 same command before it printed eleven `toc.not_included` orphans plus one `myst.xref_missing`, and
 nothing about those failures shows up in the rendered output.
 
@@ -206,7 +206,7 @@ prompt yes dies with `make: command not found`.
 
 ````{warning}
 The `new-section.sh` problem is not windows-specific and was hit for real while writing this section.
-`bin/new-section.sh 40-windows` scaffolds `NN-slug.md` stubs **and** an `index.md` whose body is
+`bin/new-section.sh 10-windows` scaffolds `NN-slug.md` stubs **and** an `index.md` whose body is
 written with an unquoted here-document; markdown fences inside that heredoc are backtick runs, so the
 shell tries to execute them:
 

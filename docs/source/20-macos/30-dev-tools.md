@@ -67,7 +67,7 @@ export PATH="$(brew --prefix qtbase)/bin:$PATH"
 
 Kore requires Qt 6 Widgets and Test, so `qtbase` is sufficient for local build/test. Its macOS
 release workflow installs the full `qt` package because it uses `macdeployqt` to bundle frameworks.
-See the [cross-platform Qt workflow](../90-common/40-qt-development.md).
+See the [cross-platform Qt workflow](../50-development/40-qt-development.md).
 
 ## inspect versions and paths
 

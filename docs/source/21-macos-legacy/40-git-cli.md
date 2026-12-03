@@ -65,7 +65,7 @@ proof is a keypress: `gh repo <TAB>` should offer subcommands in both zsh and
 ## authentication
 
 logins, credential helpers, host flags, wrappers, aliases — cross-platform and documented
-once in [repo access](../90-common/10-repo-access.md). the macos deltas: gh's token lives in
+once in [repo access](../80-tooling/10-repo-access.md). the macos deltas: gh's token lives in
 the keychain, glab's helper lines point at `/opt/local/bin/gh` and `/opt/local/bin/glab`, and
 the config-file mode check is BSD `stat`:
 

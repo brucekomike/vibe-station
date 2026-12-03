@@ -46,5 +46,5 @@ brew --prefix
 
 If the prefix is `/usr/local`, check for an Intel/Rosetta shell or a stale PATH entry before
 installing more packages. Avoid installing the same developer tool through both Homebrew and
-MacPorts; see the [legacy MacPorts section](../51-macos-legacy/index.md) for the separate Intel
+MacPorts; see the [legacy MacPorts section](../21-macos-legacy/index.md) for the separate Intel
 machine.

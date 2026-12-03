@@ -11,7 +11,7 @@ platform, which is the first thing you need when deciding where a build belongs.
 | the windows box | Windows 10.0.26200 | **winget** | `--environment <windows-station>` | `C:\Users\<user>\Documents` |
 
 versions were read off each machine on **2026-12-01**. `mac-station` is the intel mac of
-[51-macos-legacy](../51-macos-legacy/index.md) — `uname -m` returning `x86_64` on Darwin is the tell,
+[21-macos-legacy](../21-macos-legacy/index.md) — `uname -m` returning `x86_64` on Darwin is the tell,
 and 14.8.7 is consistent with that section's "macOS 14 and 15 are the ceiling for this box".
 
 ## pairing is one command on each side

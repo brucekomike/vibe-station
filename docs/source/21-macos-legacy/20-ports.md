@@ -93,6 +93,6 @@ cmake --build build/macports-qt6 --parallel
 ctest --test-dir build/macports-qt6 --output-on-failure
 ```
 
-See the [cross-platform Qt workflow](../90-common/40-qt-development.md) for shared CMake and CTest
+See the [cross-platform Qt workflow](../50-development/40-qt-development.md) for shared CMake and CTest
 commands and Kore's platform packaging differences. The current Kore CI does not test the MacPorts
 toolchain.

@@ -7,7 +7,7 @@
 # instead of erroring.
 #
 # The live copy on this machine is Documents\JUCE\tools\proxy.sh; this is the copy the
-# 40-windows pages document, and the two are kept in sync by hand.
+# 10-windows pages document, and the two are kept in sync by hand.
 
 _ps=$(powershell.exe -NoProfile -Command \
   "(Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings').ProxyServer" \

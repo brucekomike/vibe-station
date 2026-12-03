@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Print every version the 40-windows section claims, in the order the pages state it.
+# Print every version the 10-windows section claims, in the order the pages state it.
 # Usage: bash src/windows/verify-toolchain.sh          (from anywhere, in Git Bash)
 #
 # Read-only: no installs, no elevation, no writes outside a temp tree. The MSVC lines

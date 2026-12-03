@@ -114,5 +114,5 @@ with `git rev-parse --verify HEAD`.
 
 Once the branch is published, opening the merge request is ordinary repo-scoped `gh pr create` /
 `glab mr create`; the host-selection rules for those are in
-[repo access](../90-common/10-repo-access.md), and what to do when the target branch has moved
+[repo access](../80-tooling/10-repo-access.md), and what to do when the target branch has moved
 under you is in [sync, merge, rebase](30-sync-and-rebase.md).

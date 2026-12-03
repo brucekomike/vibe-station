@@ -3,23 +3,30 @@
 the tool chains this station runs on — what is installed, where it lives, how it got there
 and how to prove it still works.
 
-one section per platform — **ubuntu**, **apple silicon macos / homebrew**, and the intel
-**macos 14 and 15 / macports** legacy station — plus a **common** section for tool knowledge that
-holds on every machine.
+two halves: **setups (00–49)** — one section per platform (**ubuntu**, **windows**, **apple
+silicon macos / homebrew**, and the intel **macos 14 and 15 / macports** legacy station) — and
+**workflows and guidance (50–99)** — development, delivery, agent-driven fleet work,
+cross-platform tooling, and the principles and policies that constrain them all.
 <!-- end elevator-pitch -->
 
 ## layout
 
+setups (00–49):
+
 - `docs/source/00-ubuntu/` — the ubuntu tool chain, one page per layer
-- `docs/source/40-windows/` — the windows tool chain, one page per layer
-- `docs/source/50-macos/` — Apple Silicon macOS and Homebrew
-- `docs/source/51-macos-legacy/` — the macports tool chain, one page per layer
-- `docs/source/20-common/` — cross-platform tool notes (repo access: gh, glab)
-- `docs/source/90-common/` — cross-platform tool notes and workflows
-- `docs/source/99-coding/` — not a platform: the repository lifecycle around them all (creating a
-  repo, proving a push landed, syncing a fork)
-- `docs/source/70-agent-dev/` — not a platform either: using all three stations at once, driven by
-  agents, to build and test one native-per-platform product; includes the vibe-access run
+- `docs/source/10-windows/` — the windows tool chain, one page per layer
+- `docs/source/20-macos/` — Apple Silicon macOS and Homebrew
+- `docs/source/21-macos-legacy/` — the macports tool chain, one page per layer
+
+workflows and guidance (50–99):
+
+- `docs/source/50-development/` — the repository lifecycle (creating a repo, proving a push
+  landed, syncing a fork) and the native CMake/Qt development workflow
+- `docs/source/60-delivery/` — CI/CD, releases, deployment and operations/SRE
+- `docs/source/70-agent-dev/` — using all three stations at once, driven by agents, to build
+  and test one native-per-platform product; includes the vibe-access run
+- `docs/source/80-tooling/` — cross-platform tool workflows (repo access: gh, glab; workflow skills)
+- `docs/source/90-guidance/` — development principles and the vendor repo policy
 - `src/macos/Brewfile` — the reproducible baseline of Homebrew developer formulae
 - `src/macos-legacy/` — the setup scripts the macos pages include with `{literalinclude}`;
   edit scripts here, never inside the markdown

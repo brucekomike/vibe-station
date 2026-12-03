@@ -8,32 +8,22 @@ hide-toc: true
 ```
 
 ```{toctree}
-:caption: platforms
+:caption: setups (00–49)
 :hidden:
 :maxdepth: 2
 00-ubuntu/index
-40-windows/index
-50-macos/index
-51-macos-legacy/index
+10-windows/index
+20-macos/index
+21-macos-legacy/index
 ```
 
 ```{toctree}
-:caption: common
+:caption: workflows and guidance (50–99)
 :hidden:
 :maxdepth: 2
-90-common/index
-```
-
-```{toctree}
-:caption: coding
-:hidden:
-:maxdepth: 2
-99-coding/index
-```
-
-```{toctree}
-:caption: fleet
-:hidden:
-:maxdepth: 2
+50-development/index
+60-delivery/index
 70-agent-dev/index
+80-tooling/index
+90-guidance/index
 ```

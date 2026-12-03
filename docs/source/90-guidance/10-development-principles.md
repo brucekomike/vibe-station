@@ -3,7 +3,7 @@
 Platform-independent basics for taking work from an idea to a maintainable change. These principles
 are intentionally tool-agnostic: use the issue tracker, build system and release process already
 documented for the project and platform. For delivery, operations and release practices, see
-[app delivery](20-app-delivery.md).
+[app delivery](../60-delivery/10-app-delivery.md).
 
 | phase | useful practice | evidence of progress |
 | --- | --- | --- |
@@ -75,5 +75,5 @@ For a feature or project, capture the following before substantial implementatio
 
 A work item is ready to close when the agreed outcome is met, acceptance criteria and relevant tests
 pass, the change has been reviewed and integrated, and required user/developer documentation is
-updated. If deployment is part of the task, also follow the [app delivery](20-app-delivery.md)
+updated. If deployment is part of the task, also follow the [app delivery](../60-delivery/10-app-delivery.md)
 guidance for rollout, monitoring and rollback.

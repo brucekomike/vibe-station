@@ -35,7 +35,7 @@ ctest --test-dir build/ubuntu-qt6 --output-on-failure
 
 Kore needs Qt 6 Widgets and Test. If CMake cannot find Qt6, check that the development packages are
 installed and inspect CMake's package path before changing the project configuration. See the
-[cross-platform Qt workflow](../90-common/40-qt-development.md) for shared project commands and
+[cross-platform Qt workflow](../50-development/40-qt-development.md) for shared project commands and
 release packaging.
 
 ## inspect versions and paths

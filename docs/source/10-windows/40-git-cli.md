@@ -4,7 +4,7 @@ same three tools as the linux station, different plumbing: Git for Windows suppl
 the credential helper itself, **gh** is installed but logged out, and everything that moves commits
 goes to the self-hosted GitLab at `gitlab.motewiki.cn`. installation is on this page; the
 cross-platform behaviour of `gh` and `glab` — host flags, aliases, the `GITLAB_HOST` trap — lives in
-[repo access](../90-common/10-repo-access.md).
+[repo access](../80-tooling/10-repo-access.md).
 
 | tool | version | package | path |
 | --- | --- | --- | --- |

@@ -35,11 +35,11 @@ git diff --stat main...brucekomike/bt-winui -- tests
 | station | manager | what it supplies here | documented in |
 | --- | --- | --- | --- |
 | ubuntu | `apt` | `cmake`, `qt6-base-dev`, `libgtk-4-dev`, `libadwaita-1-dev`, `golang-1.27` | [ubuntu base](../00-ubuntu/10-base.md) |
-| macOS | MacPorts (`/opt/local`, one port tree, no homebrew) | `cmake`, `ninja`, `qt6` | [macports](../51-macos-legacy/20-ports.md) |
-| windows | winget, chocolatey for the one package it already owns | `Kitware.CMake`, `Ninja-build.Ninja`, `Microsoft.DotNet.SDK.8` | [winget](../40-windows/30-winget.md) |
+| macOS | MacPorts (`/opt/local`, one port tree, no homebrew) | `cmake`, `ninja`, `qt6` | [macports](../21-macos-legacy/20-ports.md) |
+| windows | winget, chocolatey for the one package it already owns | `Kitware.CMake`, `Ninja-build.Ninja`, `Microsoft.DotNet.SDK.8` | [winget](../10-windows/30-winget.md) |
 
 for windows, note that the MSVC compiler lives at `C:\Program Files\Microsoft Visual Studio\18` and is
-deliberately **not on `PATH`** — see [build toolchain](../40-windows/20-build-toolchain.md) — so a Qt
+deliberately **not on `PATH`** — see [build toolchain](../10-windows/20-build-toolchain.md) — so a Qt
 build there goes through the helper scripts in `src/windows/` rather than a bare `cl`.
 
 ## two acquisition paths that failed, and what replaced them

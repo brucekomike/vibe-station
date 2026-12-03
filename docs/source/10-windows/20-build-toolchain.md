@@ -141,7 +141,7 @@ ctest --test-dir build\qt6 -C Release --output-on-failure
 
 Adjust the prefix and configuration to the installed kit. Confirm the selected compiler and Qt
 package in `CMakeCache.txt` before troubleshooting the source; see the
-[cross-platform Qt workflow](../90-common/40-qt-development.md).
+[cross-platform Qt workflow](../50-development/40-qt-development.md).
 
 ## a toolchain switch invalidates more than the top cache
 

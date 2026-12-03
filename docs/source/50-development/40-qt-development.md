@@ -22,9 +22,9 @@ Keep platform-specific installation instructions in each platform section:
 | --- | --- | --- |
 | Ubuntu | `qt6-base-dev` and `qt6-base-dev-tools` | [Ubuntu Qt/CMake setup](../00-ubuntu/70-qt-cmake.md); CI uses Ubuntu 24.04 |
 | Debian | `qt6-base-dev` and `qt6-base-dev-tools` | Kore also builds/tests in a Debian 12 container |
-| Apple Silicon macOS | Homebrew `qtbase` for Widgets/Test | [macOS developer tools](../50-macos/30-dev-tools.md); release CI installs full `qt` for `macdeployqt` |
-| Windows | Qt 6.8.3 kit `win64_msvc2022_64` in CI | [Windows build toolchain](../40-windows/20-build-toolchain.md); keep Qt architecture and MSVC kit compatible |
-| Intel macOS / MacPorts | optional `qt6-qtbase` port | [MacPorts ports](../51-macos-legacy/20-ports.md); not part of the workstation's baseline port list |
+| Apple Silicon macOS | Homebrew `qtbase` for Widgets/Test | [macOS developer tools](../20-macos/30-dev-tools.md); release CI installs full `qt` for `macdeployqt` |
+| Windows | Qt 6.8.3 kit `win64_msvc2022_64` in CI | [Windows build toolchain](../10-windows/20-build-toolchain.md); keep Qt architecture and MSVC kit compatible |
+| Intel macOS / MacPorts | optional `qt6-qtbase` port | [MacPorts ports](../21-macos-legacy/20-ports.md); not part of the workstation's baseline port list |
 
 When CMake cannot discover Qt automatically, set `CMAKE_PREFIX_PATH` to the Qt installation
 prefix, or set `Qt6_DIR` to the directory containing `Qt6Config.cmake`. Do not mix Qt architectures

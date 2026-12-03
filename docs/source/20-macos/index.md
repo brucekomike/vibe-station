@@ -1,7 +1,7 @@
 # macos — apple silicon and homebrew
 
 the native toolchain for **M-series Macs**: arm64 macOS, Apple's command line tools, and Homebrew
-under `/opt/homebrew`. Keep this separate from [the Intel/MacPorts legacy station](../51-macos-legacy/index.md):
+under `/opt/homebrew`. Keep this separate from [the Intel/MacPorts legacy station](../21-macos-legacy/index.md):
 the prefixes and package managers are deliberately not mixed.
 
 versions below were read from the Apple Silicon workstation on **2026-11-30**. Homebrew formulae

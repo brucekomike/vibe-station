@@ -3,7 +3,7 @@
 how the two hosting CLIs authenticate, which flag picks a host on which subcommand, and the
 traps that bite the same way on every machine. installation is platform-specific:
 [ubuntu git clis](../00-ubuntu/40-git-cli.md) (apt) or
-[macos git clis](../51-macos-legacy/40-git-cli.md) (macports) — everything below is identical
+[macos git clis](../21-macos-legacy/40-git-cli.md) (macports) — everything below is identical
 once they are installed.
 
 ## authentication

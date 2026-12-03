@@ -33,12 +33,12 @@ answer arrives here as terminal output rather than as a round trip through a per
 pick the station that owns the platform, not a cross-compiler. pair it once with `orca serve` and
 `orca environment add`, then treat it as a terminal you can read. give each station's toolchain to its
 own package manager — `apt` on ubuntu, MacPorts on the mac, `winget` on windows — so the provenance in
-[00-ubuntu](../00-ubuntu/index.md), [51-macos-legacy](../51-macos-legacy/index.md) and
-[40-windows](../40-windows/index.md) stays true. then run the build, capture a log **file** on the
+[00-ubuntu](../00-ubuntu/index.md), [21-macos-legacy](../21-macos-legacy/index.md) and
+[10-windows](../10-windows/index.md) stays true. then run the build, capture a log **file** on the
 remote, and read the file instead of scrolling a screen.
 
 two rules come out of this and both are enforced by measurement rather than taste. a platform section
 that has not been built against is marked as such, see
-[is it pushed?](../99-coding/20-is-it-pushed.md) for the same argument about commits. and an agent that
+[is it pushed?](../50-development/20-is-it-pushed.md) for the same argument about commits. and an agent that
 needs a package manager which requires elevation hands the command to a person instead of guessing at
-credentials — [repo access](../90-common/10-repo-access.md) covers the auth side of that.
+credentials — [repo access](../80-tooling/10-repo-access.md) covers the auth side of that.
