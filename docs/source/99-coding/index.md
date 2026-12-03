@@ -17,6 +17,7 @@ that machine. how the two forge CLIs get installed is in
 | which forge, and how do I end up with a remote that actually matches this directory? | [creating a repo](10-new-repo.md) |
 | is my work actually pushed? | [is it pushed?](20-is-it-pushed.md) |
 | upstream moved — merge or rebase, and may I rewrite what I already pushed? | [sync, merge, rebase](30-sync-and-rebase.md) |
+| one tool, many workspaces — where does site config live, and what may enter the tool repo? | [vendored repos and site config](40-vendor-policy.md) |
 
 ```{toctree}
 :hidden:
@@ -24,4 +25,5 @@ that machine. how the two forge CLIs get installed is in
 10-new-repo
 20-is-it-pushed
 30-sync-and-rebase
+40-vendor-policy
 ```
