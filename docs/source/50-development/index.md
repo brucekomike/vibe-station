@@ -19,6 +19,7 @@ that machine. how the two forge CLIs get installed is in
 | upstream moved — merge or rebase, and may I rewrite what I already pushed? | [sync, merge, rebase](30-sync-and-rebase.md) |
 | how does a native CMake/Qt project build, test and deploy across the stations? | [Qt development](40-qt-development.md) |
 | which git parameters, ignore rules and line-ending attributes should every repo carry? | [git parameters](50-git-parameters.md) |
+| how does a Ruby on Rails 8 app get created, run, tested and deployed? | [Rails development](60-rails-development.md) |
 
 ```{toctree}
 :hidden:
@@ -28,4 +29,5 @@ that machine. how the two forge CLIs get installed is in
 30-sync-and-rebase
 40-qt-development
 50-git-parameters
+60-rails-development
 ```
