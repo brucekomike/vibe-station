@@ -9,9 +9,11 @@ alive. platform-independent — the toolchains that build the artifacts are in t
 | question | page |
 | --- | --- |
 | how does code become a release, get deployed, and stay observable in production? | [app delivery](10-app-delivery.md) |
+| how is the self-hosted `om-ct` container stack configured with Casdoor OIDC/SAML? | [self-hosted stack (`om-ct`)](20-om-ct-stack.md) |
 
 ```{toctree}
 :hidden:
 :maxdepth: 2
 10-app-delivery
+20-om-ct-stack
 ```
