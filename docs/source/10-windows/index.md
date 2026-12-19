@@ -39,6 +39,8 @@ versions below were read off the machine on **2026-11-24**.
 | network | proxy | `127.0.0.1:7897` (Clash Verge 2.5.10) | system proxy | [git clis](40-git-cli.md) |
 | docs | Python | 3.12.10 | winget `Python.Python.3.12` | [docs build chain](50-docs-build.md) |
 | docs | Sphinx / furo | 9.1.1 / 2025.12.19 | pip, global | [docs build chain](50-docs-build.md) |
+| cad | FreeCAD / freecad-mcp | 1.1.1 / 0.1.34 | winget / `uvx` + addon | [freecad mcp](70-freecad-mcp.md) |
+| app | Gemini Desktop | 1.29.2 | `%LOCALAPPDATA%\Google\Gemini` | [gemini desktop proxy](80-gemini-proxy.md) |
 
 ## re-reading the whole table
 
@@ -136,4 +138,7 @@ them — [ubuntu](../00-ubuntu/index.md) for the authoring and agent chain,
 30-winget
 40-git-cli
 50-docs-build
+60-agent-skills
+70-freecad-mcp
+80-gemini-proxy
 ```
