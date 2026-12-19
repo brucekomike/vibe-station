@@ -23,6 +23,8 @@ that machine. how the two forge CLIs get installed is in
 | how does a JUCE C++20 audio plugin (and Kontakt port) build and export assets? | [JUCE development](70-juce-development.md) |
 | how does a Python/PySide6 desktop app get developed, tested, and packaged across macOS, Windows, and Linux? | [PySide6 development](80-pyside-development.md) |
 | how does a pure Win32 C/C++ app cross-compile with `mingw-w64` on macOS/Linux (and MSVC on Windows)? | [MinGW-w64 Win32 development](90-mingw-development.md) |
+| how do PyTorch audio ML models (stem separation & high-res MIDI transcription) train and run on Apple Silicon MPS? | [Audio ML & MIDI transcription](95-audio-ml-development.md) |
+| how does a native iOS/iPadOS SwiftUI + PencilKit app build and test with Xcode & `simctl`? | [iOS & iPadOS development](96-ios-ipados-development.md) |
 
 ```{toctree}
 :hidden:
@@ -36,4 +38,6 @@ that machine. how the two forge CLIs get installed is in
 70-juce-development
 80-pyside-development
 90-mingw-development
+95-audio-ml-development
+96-ios-ipados-development
 ```
