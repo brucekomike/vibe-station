@@ -6,7 +6,9 @@ authorable by AI agents across platforms:
 - **`workflow-doc`**: templates, scaffolds, and validates new documentation pages and toolchain layers.
 
 Both skills conform to the canonical agent-skills format under `.agents/skills/` and are installed
-to `~/.agents/skills/`, with symlinks into client-specific locations (`~/.claude/skills/`, `~/.qwen/skills/`).
+to `~/.agents/skills/` (read natively by Gemini CLI, OpenCode, and other Agent Skills clients),
+with symlinks into client-specific locations (`~/.gemini/config/skills/` for Google Antigravity,
+`~/.claude/skills/` for Claude Code, and `~/.qwen/skills/` for Qwen Code).
 
 ## at a glance
 
@@ -55,7 +57,14 @@ python3 .agents/skills/workflow-doc/scripts/workflow_doc.py --new-page macos 50-
 
 ## manual installation
 
-To install the skills manually into `~/.agents/skills/` and symlink them into `~/.claude/skills/` and `~/.qwen/skills/`:
+To install the skills into `~/.agents/skills/` and link them into supported client directories:
+
+| client | discovery path | how `install.sh` handles it |
+| --- | --- | --- |
+| Gemini CLI / OpenCode / Agent Skills clients | `~/.agents/skills/` | canonical copy or symlink (omits `~/.gemini/skills/` to avoid duplicate-skill conflict warnings in Gemini CLI) |
+| Google Antigravity | `~/.gemini/config/skills/` | per-skill symlinks (skipped automatically if `~/.gemini/config/skills` already symlinks to `~/.agents/skills`) |
+| Claude Code | `~/.claude/skills/` | per-skill symlinks |
+| Qwen Code | `~/.qwen/skills/` | per-skill symlinks |
 
 ```bash
 # Standard copy install
@@ -65,10 +74,16 @@ To install the skills manually into `~/.agents/skills/` and symlink them into `~
 ./install.sh --link
 ```
 
+In an interactive Gemini CLI session, reload newly installed skills with `/skills reload` and
+verify with `/skills list`. In Google Antigravity, start a new conversation if the skills are not
+listed yet.
+
 ## inspect skill layout
 
 ```bash
 ls -ld ~/.agents/skills/workflow-read ~/.agents/skills/workflow-doc
 test -f ~/.agents/skills/workflow-read/SKILL.md && echo "workflow-read: ok"
 test -f ~/.agents/skills/workflow-doc/SKILL.md && echo "workflow-doc: ok"
+test -f ~/.gemini/config/skills/workflow-read/SKILL.md && echo "antigravity workflow-read: ok"
+test -f ~/.gemini/config/skills/workflow-doc/SKILL.md && echo "antigravity workflow-doc: ok"
 ```
