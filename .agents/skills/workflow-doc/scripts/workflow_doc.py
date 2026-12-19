@@ -12,31 +12,71 @@ from pathlib import Path
 
 
 def find_vibe_station_root() -> Path:
-    candidates = [
-        Path.cwd(),
+    candidates = []
+    env_root = os.environ.get("VIBE_STATION_ROOT")
+    if env_root:
+        candidates.append(Path(env_root).expanduser())
+    cwd = Path.cwd().resolve()
+    candidates.append(cwd)
+    candidates.extend(cwd.parents)
+    candidates.extend([
         Path(__file__).resolve().parent.parent.parent.parent,
         Path.home() / "Workspace" / "vibe-station",
-    ]
+    ])
     for c in candidates:
         if (c / "docs" / "source" / "conf.py").is_file():
             return c
     return Path.cwd()
 
 
+def find_sphinx_build(root: Path):
+    venv_candidates = []
+    active_venv = os.environ.get("VIRTUAL_ENV")
+    if active_venv:
+        venv_candidates.append(Path(active_venv))
+    venv_candidates.extend([
+        root / ".venv",
+        Path.home() / "Workspace" / ".venv",
+        Path.home() / ".venv",
+    ])
+    for venv in venv_candidates:
+        for rel in ("bin/sphinx-build", "Scripts/sphinx-build.exe"):
+            candidate = venv / rel
+            if candidate.is_file():
+                return candidate
+    return None
+
+
+def resolve_section_dir(source: Path, query: str):
+    dirs = [p for p in sorted(source.iterdir()) if p.is_dir() and not p.name.startswith(("_", "."))]
+    q = query.lower()
+    for p in dirs:
+        if p.name.lower() == q:
+            return p
+    for p in dirs:
+        if re.sub(r"^\d+-", "", p.name).lower() == q:
+            return p
+    for p in dirs:
+        if q in p.name.lower():
+            return p
+    return None
+
+
 def check_docs(root: Path):
     print(f"Checking documentation build in {root}...\n")
-    # Check for venv python or system python
-    venv_python = root / ".venv" / "bin" / "python3"
-    workspace_venv = Path.home() / "Workspace" / ".venv" / "bin" / "activate"
+    env = os.environ.copy()
+    cmd = ["make", "-C", "docs", "html"]
+    sphinx_build = find_sphinx_build(root)
+    if sphinx_build:
+        env["PATH"] = f"{sphinx_build.parent}{os.pathsep}{env.get('PATH', '')}"
+        cmd.append(f"SPHINXBUILD={sphinx_build}")
 
-    cmd = "make -C docs html"
-    if workspace_venv.exists():
-        cmd = f"source {workspace_venv} && make -C docs html"
-
-    res = subprocess.run(cmd, shell=True, cwd=root, text=True, capture_output=True)
+    res = subprocess.run(cmd, cwd=root, env=env, text=True, capture_output=True)
     if res.returncode == 0:
         print("✅ Sphinx documentation build succeeded cleanly!")
-        print(res.stdout.strip().splitlines()[-1] if res.stdout else "")
+        lines = res.stdout.strip().splitlines()
+        if lines:
+            print(lines[-1])
     else:
         print("❌ Sphinx documentation build failed:")
         if res.stdout:
@@ -48,14 +88,11 @@ def check_docs(root: Path):
 
 def scaffold_page(root: Path, platform: str, page_name: str, title: str):
     source = root / "docs" / "source"
-    target_dir = None
-    for p in source.iterdir():
-        if p.is_dir() and platform.lower() in p.name.lower():
-            target_dir = p
-            break
+    target_dir = resolve_section_dir(source, platform)
 
     if not target_dir:
-        print(f"Error: Could not locate platform directory matching '{platform}' in {source}")
+        available = [p.name for p in sorted(source.iterdir()) if p.is_dir() and not p.name.startswith(("_", "."))]
+        print(f"Error: Could not locate section directory matching '{platform}' in {source}. Available: {', '.join(available)}")
         sys.exit(1)
 
     if not page_name.endswith(".md"):
@@ -66,6 +103,7 @@ def scaffold_page(root: Path, platform: str, page_name: str, title: str):
         print(f"Error: File already exists: {file_path}")
         sys.exit(1)
 
+    src_slug = re.sub(r"^\d+-", "", target_dir.name)
     content = f"""# {title}
 
 Summary of {title.lower()} configuration and toolchain layers.
@@ -77,7 +115,7 @@ Summary of {title.lower()} configuration and toolchain layers.
 ## Setup and configuration
 
 Describe the reproducible setup steps here. For non-trivial scripts, store the implementation
-under `src/{target_dir.name}/` and reference it with a literal block.
+under `src/{src_slug}/` and reference it with a literal block.
 
 ## inspect versions and paths
 

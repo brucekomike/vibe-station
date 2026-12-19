@@ -13,10 +13,12 @@ everywhere, so it lives here once.
 | --- | --- | --- |
 | repo access | `gh` / `glab` setup, hosts, credential helpers, aliases | [repo access](10-repo-access.md) |
 | workflow skills | `workflow-read` and `workflow-doc` agent skills for querying and maintaining toolchains | [workflow skills](20-workflow-skills.md) |
+| playwright | Playwright installation, browser cache paths, screenshots, and interactive automation | [playwright](30-playwright.md) |
 
 ```{toctree}
 :hidden:
 :maxdepth: 2
 10-repo-access
 20-workflow-skills
+30-playwright
 ```

@@ -12,16 +12,36 @@ from pathlib import Path
 
 
 def find_vibe_station_root() -> Path:
-    candidates = [
-        Path.cwd(),
+    candidates = []
+    env_root = os.environ.get("VIBE_STATION_ROOT")
+    if env_root:
+        candidates.append(Path(env_root).expanduser())
+    cwd = Path.cwd().resolve()
+    candidates.append(cwd)
+    candidates.extend(cwd.parents)
+    candidates.extend([
         Path(__file__).resolve().parent.parent.parent.parent,
         Path.home() / "Workspace" / "vibe-station",
-    ]
+    ])
     for c in candidates:
         if (c / "docs" / "source" / "conf.py").is_file():
             return c
     # Fallback to current working directory
     return Path.cwd()
+
+
+def resolve_platform(platforms, query: str):
+    q = query.lower()
+    for p in platforms:
+        if p.lower() == q:
+            return p
+    for p in platforms:
+        if re.sub(r"^\d+-", "", p).lower() == q:
+            return p
+    for p in platforms:
+        if q in p.lower():
+            return p
+    return None
 
 
 def get_platforms(root: Path):
@@ -86,11 +106,7 @@ def search_workflows(root: Path, query: str):
 
 def show_platform_workflow(root: Path, platform_query: str, layer_query: str = None):
     platforms = get_platforms(root)
-    matched_plat = None
-    for p in platforms:
-        if platform_query.lower() in p.lower():
-            matched_plat = p
-            break
+    matched_plat = resolve_platform(platforms, platform_query)
 
     if not matched_plat:
         print(f"Error: Unknown platform '{platform_query}'. Available: {', '.join(platforms.keys())}")
@@ -113,14 +129,10 @@ def show_platform_workflow(root: Path, platform_query: str, layer_query: str = N
 
 def verify_live(root: Path, platform_query: str):
     platforms = get_platforms(root)
-    matched_plat = None
-    for p in platforms:
-        if platform_query.lower() in p.lower():
-            matched_plat = p
-            break
+    matched_plat = resolve_platform(platforms, platform_query)
 
     if not matched_plat:
-        print(f"Error: Unknown platform '{platform_query}'.")
+        print(f"Error: Unknown platform '{platform_query}'. Available: {', '.join(platforms.keys())}")
         sys.exit(1)
 
     pages = platforms[matched_plat]
@@ -179,7 +191,7 @@ def main():
     parser.add_argument("--root", type=Path, default=None, help="Path to vibe-station repo root")
     parser.add_argument("--list", action="store_true", help="List all documented platforms and layers")
     parser.add_argument("--search", type=str, help="Search workflows for a tool or pattern")
-    parser.add_argument("--platform", type=str, help="Platform to read (e.g. macos, ubuntu, windows, common)")
+    parser.add_argument("--platform", type=str, help="Section or platform to read (e.g. macos, ubuntu, windows, tooling, development)")
     parser.add_argument("--layer", type=str, help="Specific layer/page within the platform")
     parser.add_argument("--verify", type=str, help="Run live verification/inspection commands for a platform")
 

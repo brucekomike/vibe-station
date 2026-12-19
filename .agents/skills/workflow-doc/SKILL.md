@@ -1,6 +1,7 @@
 ---
 name: workflow-doc
 description: Document, update, or structure toolchain workflows and environment recipes in vibe-station. Use when asked to document a new tool, record setup instructions, update Brewfile/packages baselines, or add a platform section to vibe-station.
+compatibility: Requires Python 3 and Sphinx (in a virtualenv or on PATH) for --check. Works with Google Antigravity, Gemini CLI, Claude Code, Qwen Code, and other Agent Skills clients.
 ---
 
 # Workflow Doc
@@ -19,12 +20,20 @@ Follow these conventions when adding or updating toolchain documentation:
 
 ### 1. Structure
 
-Each platform documentation folder lives under `docs/source/`:
-- `50-macos/`: Apple Silicon macOS + Homebrew
-- `51-macos-legacy/`: Intel macOS + MacPorts
+Each section folder lives under `docs/source/`:
+
+Setups (`00–49`):
 - `00-ubuntu/`: Ubuntu Linux
-- `40-windows/`: Windows 11 + MSVC + Winget
-- `90-common/`: Cross-platform workflows and knowledge (listed after all platform sections)
+- `10-windows/`: Windows 11 + MSVC + Winget
+- `20-macos/`: Apple Silicon macOS + Homebrew
+- `21-macos-legacy/`: Intel macOS + MacPorts
+
+Workflows and guidance (`50–99`):
+- `50-development/`: Repository lifecycle and native/framework development workflows
+- `60-delivery/`: CI/CD, releases, deployment, and operations/SRE
+- `70-agent-dev/`: Multi-station agent-driven development
+- `80-tooling/`: Cross-platform tool workflows (`gh`/`glab`, workflow skills, Playwright)
+- `90-guidance/`: Development principles and vendor repo policy
 
 ### 2. Separating Scripts from Prose
 
@@ -33,6 +42,7 @@ Each platform documentation folder lives under `docs/source/`:
   - `src/macos/Brewfile` for Homebrew formulae.
   - `src/windows/packages.txt` for Winget packages.
   - `src/macos-legacy/*.sh` for MacPorts setup scripts.
+  - `src/common/` for shared cross-platform baselines (`gitignore`, `gitattributes`).
 - In markdown, embed scripts using Sphinx's `{literalinclude}` or reference them directly.
 
 ### 3. Layer Page Pattern
@@ -50,10 +60,12 @@ Every toolchain layer page should contain:
 
 ### 4. Wire the Table of Contents
 
-- If creating a new page, add its filename stem to the `toctree` block in that platform's `index.md`.
-- Update the platform summary table in `index.md`.
+- If creating a new page, add its filename stem to the `toctree` block in that section's `index.md`.
+- Update the section summary table in `index.md`.
 
 ## Bundled Helpers
+
+Resolve `<skill-dir>` from the directory containing this `SKILL.md` and run [workflow_doc.py](./scripts/workflow_doc.py). Set `VIBE_STATION_ROOT` or pass `--root <path>` if invoking from outside `vibe-station`.
 
 ```bash
 # Validate documentation build and toctree consistency
