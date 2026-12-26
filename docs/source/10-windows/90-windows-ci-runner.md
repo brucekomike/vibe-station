@@ -76,7 +76,18 @@ with isolated working directories and single-job concurrency:
 | Runner | Directory | Work / Build dirs | Labels / Tags | Concurrency |
 | --- | --- | --- | --- | --- |
 | GitHub Actions (`Qing-Audio`) | `C:\ci\gh-qing-audio` | `_work\` | `self-hosted, Windows, X64, qt68-msvc2022, vs2022, inno6` | 1 job per runner |
-| GitLab (`gitlab.motewiki.cn`) | `C:\ci\gl-motewiki` | `builds\`, `cache\` | `windows, x64, msvc2022, qt68, shell` | `concurrent = 1`, `limit = 1` |
+| GitLab (`gitlab.motewiki.cn`, `glmw`) | `C:\ci\gl-motewiki` | `builds\`, `cache\` | `windows, x64, msvc2022, qt68, shell` | `concurrent = 1`, `limit = 1` |
+| GitLab (`gitlab.ossmedia.cn`, `gloss`) | `C:\ci\gl-ossmedia` | `builds\`, `cache\` | `windows, x64, msvc2022, qt68, shell` | `concurrent = 1`, `limit = 1` |
+
+````{note}
+**Proxy bypass (`NO_PROXY`):** On workstations that use a local outbound proxy, add internal GitLab
+hosts to `NO_PROXY` in each runner's `.env` / `--env` flags so runner registration, API polling,
+and git clone bypass the proxy:
+
+```ini
+NO_PROXY=localhost,127.0.0.1,.tjaicc.cn,.ossmedia.cn,.motewiki.cn
+```
+````
 
 ### github actions runner (`C:\ci\gh-qing-audio`)
 
@@ -140,6 +151,35 @@ Set `concurrent = 1` at the top of `C:\ci\gl-motewiki\config.toml` and `limit = 
 .\gitlab-runner.exe install --user ".\ci-runner" --password "<PASSWORD>"
 .\gitlab-runner.exe start
 ```
+
+### second gitlab runner (`gitlab.ossmedia.cn` / `gloss`, `C:\ci\gl-ossmedia`)
+
+If projects such as `YANG/*` also run CI on `gitlab.ossmedia.cn`, register a second runner entry
+with isolated build/cache directories (either a second `[[runners]]` section inside the same
+`config.toml` so global `concurrent = 1` serializes both hosts automatically, or a separate
+directory/service if you want independent restarts):
+
+```powershell
+New-Item -ItemType Directory -Force C:\ci\gl-ossmedia\builds, C:\ci\gl-ossmedia\cache
+cd C:\ci\gl-motewiki
+.\gitlab-runner.exe register --non-interactive `
+  --url "https://gitlab.ossmedia.cn/" --token "<OSSMEDIA_RUNNER_AUTH_TOKEN>" `
+  --executor "shell" --shell "pwsh" `
+  --description "win11-msvc2022-qt68-ossmedia" `
+  --builds-dir "C:\ci\gl-ossmedia\builds" --cache-dir "C:\ci\gl-ossmedia\cache" `
+  --env "NO_PROXY=localhost,127.0.0.1,.tjaicc.cn,.ossmedia.cn,.motewiki.cn" `
+  --env "QT_ROOT=C:\Qt\6.8.3\msvc2022_64" `
+  --env "Qt6_DIR=C:\Qt\6.8.3\msvc2022_64\lib\cmake\Qt6" `
+  --env "OPENSSL_ROOT_DIR=C:\Qt\Tools\OpenSSLv3\Win_x64" `
+  --env "INNO_SETUP_ISCC=C:\Program Files (x86)\Inno Setup 6\ISCC.exe" `
+  --env "VS2022_VCVARS=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" `
+  --env "CMAKE_BUILD_PARALLEL_LEVEL=8"
+```
+
+Keeping both `gitlab.motewiki.cn` and `gitlab.ossmedia.cn` under one `gitlab-runner` service with
+`concurrent = 1` guarantees only one heavy MSVC/Qt build runs across both GitLab instances at a
+time. Also include `--env "NO_PROXY=localhost,127.0.0.1,.tjaicc.cn,.ossmedia.cn,.motewiki.cn"` on
+the `gitlab.motewiki.cn` runner registration if the host sets `HTTP_PROXY`/`HTTPS_PROXY`.
 
 ## 4. building with pinned vs 2022 inside ci jobs
 
