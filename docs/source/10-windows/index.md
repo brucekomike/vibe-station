@@ -34,7 +34,7 @@ versions below were read off the machine on **2026-11-24**.
 | pkg | chocolatey | 2.7.3 | pre-existing | [package acquisition](30-winget.md) |
 | pkg | node | v24.19.0 | **choco** `nodejs.install` | [package acquisition](30-winget.md) |
 | git | git | 2.55.0.windows.3 | winget `Git.Git` | [git clis](40-git-cli.md) |
-| git | glab | 1.128.0 | winget `GLab.GLab` | [git clis](40-git-cli.md) |
+| git | glab | 1.140.0 | winget `GLab.GLab` | [git clis](40-git-cli.md) |
 | git | gh | 2.103.3 — logged out | winget `GitHub.cli` | [git clis](40-git-cli.md) |
 | network | proxy | `127.0.0.1:7897` (Clash Verge 2.5.10) | system proxy | [git clis](40-git-cli.md) |
 | docs | Python | 3.12.10 | winget `Python.Python.3.12` | [docs build chain](50-docs-build.md) |
@@ -141,4 +141,5 @@ them — [ubuntu](../00-ubuntu/index.md) for the authoring and agent chain,
 60-agent-skills
 70-freecad-mcp
 80-gemini-proxy
+90-windows-ci-runner
 ```
