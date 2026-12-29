@@ -41,6 +41,7 @@ versions below were read off the machine on **2026-11-24**.
 | docs | Sphinx / furo | 9.1.1 / 2025.12.19 | pip, global | [docs build chain](50-docs-build.md) |
 | cad | FreeCAD / freecad-mcp | 1.1.1 / 0.1.34 | winget / `uvx` + addon | [freecad mcp](70-freecad-mcp.md) |
 | app | Gemini Desktop | 1.29.2 | `%LOCALAPPDATA%\Google\Gemini` | [gemini desktop proxy](80-gemini-proxy.md) |
+| agent | antigravity-orchestrator | 1.0.0 (`better-sqlite3` 13.2.0) | `git clone` + npm | [antigravity orchestrator](95-antigravity-orchestrator.md) |
 
 ## re-reading the whole table
 
@@ -142,4 +143,5 @@ them — [ubuntu](../00-ubuntu/index.md) for the authoring and agent chain,
 70-freecad-mcp
 80-gemini-proxy
 90-windows-ci-runner
+95-antigravity-orchestrator
 ```

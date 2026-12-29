@@ -141,7 +141,9 @@ ctest --test-dir build\qt6 -C Release --output-on-failure
 
 Adjust the prefix and configuration to the installed kit. Confirm the selected compiler and Qt
 package in `CMakeCache.txt` before troubleshooting the source; see the
-[cross-platform Qt workflow](../50-development/40-qt-development.md).
+[cross-platform Qt workflow](../50-development/40-qt-development.md) for Windows Qt bundling
+(`windeployqt --release --compiler-runtime`), the 3-variant release packaging standard (portable
+bundle, monolithic `.exe`, dual-mode installer), and the Eclipse Adoptium JDK `PATH` shadowing trap.
 
 ## a toolchain switch invalidates more than the top cache
 
@@ -159,6 +161,36 @@ caches for `juceaide` and the VST3 helpers. Deleting only the top-level `CMakeCa
 moving between toolsets leaves a 2026-era cache header paired with a 19.44 compiler. The workspace
 handles it by stamping the chosen `vcvars` path into `build/.vcvars` and wiping the whole `build/`
 tree when the stamp changes — that is what the recorded line above is.
+
+## Git line endings (LF for cross-platform scripts)
+
+Because build and packaging scripts are driven from Git Bash and shared with Linux/macOS, configure
+Git on Windows to leave LF line endings intact on checkout and normalize any CRLF back to LF on
+commit:
+
+```bash
+git config --global core.autocrlf input
+```
+
+| setting | checkout | commit | recommendation |
+| --- | --- | --- | --- |
+| `core.autocrlf=true` (Windows default) | converts LF → CRLF | converts CRLF → LF | Avoid for repos with `.sh` scripts or TSV manifests |
+| `core.autocrlf=input` | leaves LF as LF | converts CRLF → LF | **Standard** for cross-platform repos on Windows |
+| `core.autocrlf=false` | untouched | untouched | Leaves accidental CRLF in history |
+
+````{warning}
+**`manifest.tsv` / shell script CRLF trap:**
+With `core.autocrlf=true`, a Windows checkout turns LF-delimited files such as `bk-skills`'s
+`manifest.tsv` into CRLF. Empty lines then contain a trailing `\r`, causing `scripts/build-bundle.sh`
+to fail with `build-bundle: malformed manifest line: `. After switching to `core.autocrlf input`,
+re-checkout affected files (or verify no `\r\n` remains) before running shell packagers.
+````
+
+Inspect the active setting:
+
+```bash
+git config --global --get core.autocrlf
+```
 
 ## proving the chain works
 

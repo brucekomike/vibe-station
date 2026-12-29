@@ -9,7 +9,7 @@ cross-platform behaviour of `gh` and `glab` — host flags, aliases, the `GITLAB
 | tool | version | package | path |
 | --- | --- | --- | --- |
 | `git` | 2.55.0.windows.3 | winget `Git.Git` | `C:\Program Files\Git\mingw64\bin\git.exe` (Git Bash) / `C:\Program Files\Git\cmd\git.exe` (system `PATH`) |
-| `glab` | 1.128.0 | winget `GLab.GLab` | `C:\Users\brucekomike\AppData\Local\Programs\glab` |
+| `glab` | 1.140.0 | winget `GLab.GLab` | `C:\Users\brucekomike\AppData\Local\Programs\glab\glab.exe` |
 | `gh` | 2.103.3 | winget `GitHub.cli` | `C:\Program Files\GitHub CLI` |
 
 ## what Git for Windows drags in
@@ -224,11 +224,72 @@ protected by NTFS ACLs, not mode bits — and `check_update: true` is what print
 glab config get host        # gitlab.com — the built-in default, not motewiki
 ```
 
-so the wrapper in `~/.bashrc` is what pins this station to the hub:
+so the wrapper in `~/.bashrc` is what pins Git Bash to the hub:
 
 ```bash
 glmw() { GITLAB_HOST="gitlab.motewiki.cn" glab "$@"; }
 ```
+
+In **Windows PowerShell 5.1**, `$PROFILE` (`~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`)
+defines per-host wrapper functions that temporarily override `$env:GITLAB_HOST` and restore it in a
+`finally` block:
+
+```powershell
+$GlabExe = if (Get-Command glab -CommandType Application -ErrorAction SilentlyContinue) {
+    (Get-Command glab -CommandType Application).Source
+} else {
+    "$env:LOCALAPPDATA\Programs\glab\glab.exe"
+}
+
+function glaicc {
+    $prev = $env:GITLAB_HOST
+    $env:GITLAB_HOST = 'gitlab.tjaicc.cn'
+    try { & $GlabExe @args } finally {
+        if ($null -eq $prev) { Remove-Item Env:GITLAB_HOST -ErrorAction SilentlyContinue } else { $env:GITLAB_HOST = $prev }
+    }
+}
+
+function gloss {
+    $prev = $env:GITLAB_HOST
+    $env:GITLAB_HOST = 'gitlab.ossmedia.cn'
+    try { & $GlabExe @args } finally {
+        if ($null -eq $prev) { Remove-Item Env:GITLAB_HOST -ErrorAction SilentlyContinue } else { $env:GITLAB_HOST = $prev }
+    }
+}
+
+function glmw {
+    $prev = $env:GITLAB_HOST
+    $env:GITLAB_HOST = 'gitlab.motewiki.cn'
+    try { & $GlabExe @args } finally {
+        if ($null -eq $prev) { Remove-Item Env:GITLAB_HOST -ErrorAction SilentlyContinue } else { $env:GITLAB_HOST = $prev }
+    }
+}
+```
+
+### common `glab` commands on windows
+
+```powershell
+# Verify auth for one host (exit code 0 even when gitlab.com is unauthenticated)
+glmw auth status --hostname gitlab.motewiki.cn
+
+# In non-interactive shells or agent sessions where $PROFILE is not loaded, set GITLAB_HOST explicitly
+$env:GITLAB_HOST = 'gitlab.motewiki.cn'
+glab api user
+
+# Create a private project under the authenticated user (no README so local main pushes cleanly)
+glmw api projects -X POST -f name=my-repo -f path=my-repo -f visibility=private -f initialize_with_readme=false
+```
+
+````{note}
+Two Windows PowerShell 5.1 quirks to keep in mind when scripting `glab`:
+
+1. **stderr appears as a `NativeCommandError`** when redirecting `2>&1`. Messages such as
+   `To https://gitlab.motewiki.cn/...` or the `auth status` host header still succeed — check
+   `$LASTEXITCODE`, not whether PowerShell rendered red output.
+2. **UTF-8 BOM when piping JSON to Python.** PowerShell 5.1 can prepend a BOM when passing stdout
+   across a native pipe; decode with `utf-8-sig` (or save with `-Encoding utf8` / query from Git Bash)
+   to avoid `JSONDecodeError: Unexpected UTF-8 BOM`.
+````
 
 with the same interactive-shell caveat as everywhere else — see [base system](10-base.md).
 
