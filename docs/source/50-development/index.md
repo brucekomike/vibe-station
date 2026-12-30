@@ -25,6 +25,7 @@ that machine. how the two forge CLIs get installed is in
 | how does a pure Win32 C/C++ app cross-compile with `mingw-w64` on macOS/Linux (and MSVC on Windows)? | [MinGW-w64 Win32 development](90-mingw-development.md) |
 | how do PyTorch audio ML models (stem separation & high-res MIDI transcription) train and run on Apple Silicon MPS? | [Audio ML & MIDI transcription](95-audio-ml-development.md) |
 | how does a native iOS/iPadOS SwiftUI + PencilKit app build and test with Xcode & `simctl`? | [iOS & iPadOS development](96-ios-ipados-development.md) |
+| how does a pure-stdlib Python 3.15 + Tcl/Tk 9.0 desktop app (`qq-daddy-slim`) handle dark chrome, Lib Viewer, and Session Workbench? | [QQ Daddy Slim Tk UI](97-qq-daddy-slim-tk.md) |
 
 ```{toctree}
 :hidden:
@@ -40,4 +41,5 @@ that machine. how the two forge CLIs get installed is in
 90-mingw-development
 95-audio-ml-development
 96-ios-ipados-development
+97-qq-daddy-slim-tk
 ```
