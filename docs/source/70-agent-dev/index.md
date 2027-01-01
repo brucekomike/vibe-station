@@ -18,6 +18,7 @@ answer arrives here as terminal output rather than as a round trip through a per
 | what builds and tests each component, and where does that toolchain come from? | [the build matrix](20-build-matrix.md) |
 | how do I drive a paired machine without wrecking the terminals already open on it? | [driving a remote station](30-driving-remotely.md) |
 | did it work, and what broke? | [the vibe-access run](40-vibe-access-run.md) |
+| how do I run a multi-repo mission with parallel Orca workers, a task DAG, merging, and a local board? | [Orca mission kickoff](50-orca-mission-kickoff.md) |
 
 ```{toctree}
 :hidden:
@@ -26,6 +27,7 @@ answer arrives here as terminal output rather than as a round trip through a per
 20-build-matrix
 30-driving-remotely
 40-vibe-access-run
+50-orca-mission-kickoff
 ```
 
 ## the method, in four sentences

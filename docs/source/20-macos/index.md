@@ -21,6 +21,7 @@ page re-read the installed versions.
 | dev | Qt 6 (`qtbase`) | 6.x | Homebrew | [developer tools](30-dev-tools.md) |
 | git | Git | 2.54.0 (Apple Git) | Xcode command line tools | [git CLIs](40-git-clis.md) |
 | git | `gh` / `glab` | 2.103.3 / 1.126.0 | Homebrew | [git CLIs](40-git-clis.md) |
+| audio | DAWs & plugins | Cubase 16 / Logic 13 / REAPER 7.86 / SV2 Pro 2.3 / 47 VST3 + 49 AU | system installers | [audio/DAW toolchain](50-audio-daw-toolchain.md) |
 
 ## re-reading the summary
 
@@ -39,5 +40,6 @@ bash --version | head -1; node --version; python3.12 --version; python3 --versio
 20-homebrew
 30-dev-tools
 40-git-clis
+50-audio-daw-toolchain
 installed-inventory
 ```

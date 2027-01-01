@@ -26,6 +26,7 @@ that machine. how the two forge CLIs get installed is in
 | how do PyTorch audio ML models (stem separation & high-res MIDI transcription) train and run on Apple Silicon MPS? | [Audio ML & MIDI transcription](95-audio-ml-development.md) |
 | how does a native iOS/iPadOS SwiftUI + PencilKit app build and test with Xcode & `simctl`? | [iOS & iPadOS development](96-ios-ipados-development.md) |
 | how does a pure-stdlib Python 3.15 + Tcl/Tk 9.0 desktop app (`qq-daddy-slim`) handle dark chrome, Lib Viewer, and Session Workbench? | [QQ Daddy Slim Tk UI](97-qq-daddy-slim-tk.md) |
+| how do I test the multi-repo Qing Audio stack (Python 3.15, pytest/ruff venv, sibling PYTHONPATH, scan CLI) without live DAWs? | [Qing Audio stack testing](98-qing-audio-stack-testing.md) |
 
 ```{toctree}
 :hidden:
@@ -42,4 +43,5 @@ that machine. how the two forge CLIs get installed is in
 95-audio-ml-development
 96-ios-ipados-development
 97-qq-daddy-slim-tk
+98-qing-audio-stack-testing
 ```
